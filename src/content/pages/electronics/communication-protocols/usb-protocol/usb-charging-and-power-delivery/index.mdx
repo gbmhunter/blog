@@ -269,6 +269,10 @@ The simplest thing to do is to just connect $5.1\unit{k\Omega}$ resistors from e
 
 Even though USB 3.0 allows more than 500mA, with just two resistors you can't tell what is connected at the other end of the cable, and so have to design for the limiting case of the DFP being a USB1.0/2.0 device capable of only 500mA.
 
+The photo below shows a cheap USB Type-C plug to screw terminal adapter. Adapters like this are handy during development to inject power from a bench-top power supply into USB. This may be preferable than connecting it to a PD source as the bench-top PSU gives you more control over voltage and current limits, allowing you to safely validate circuitry.
+
+<Image src={import('./_assets/usb-c-plug-to-screw-terminal-adapter-5v-photo.webp')} width="700px">A USB Type-C plug to screw terminal adapter that I purchased from AliExpress in 2026. Even though it says 5V I powered it with up to 20V from a bench-top PSU to validate PD sink circuitry with no issues.</Image>
+
 ### USB Powered Battery Charger with the MAX14747
 
 The Analog Devices MAX14747 is an IC which can detect a number of different USB charger types and charge a battery from the USB power source. It supports USB Battery Charger Detection Rev 1.2 but not USB PD. $V_{BAT}$ can range from 0-5.5V so single Li-Po cells are supported. It can be controlled from an MCU via [I2C](/electronics/communication-protocols/i2c-communication-protocol/) lines.

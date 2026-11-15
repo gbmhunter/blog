@@ -24,6 +24,12 @@ The FNB38 is an exposed PCB sandwich style inline USB tester with a 1.44" TFT di
 
 The FNB58 is an upgraded version of the FNB38. It has an enclosure and a 2" TFT display (bigger than the FNB38 1.44" display). It has a male USB Type A for the logging/control port. Has Type C and Micro female connectors for the monitor IN, and Type C for the monitor OUT. Supports QC2.0/QC3.0, FCP/SCP, AFC, PD2.0/3.0, VOOC/WARP, and Super VOOC 1.0/2.0. It supports monitor voltages from 4–28 V and currents from 0–7 A. Supports a max. power of 140 W.[^fnirsi-fnb58-usb-fast-charge-tester]
 
+The photo below shows the FNB58 connected to a charger. The left screen shows the main measurement view (VBUS voltage, current, power and temperature). There was no load on the tester at the time I took the photo. The right screen shows the result of the protocol detection feature, which probes the charger and lists the fast-charging protocols and voltages it supports. This charger supports PD 3.0 up to 105 W with 6 PDOs.
+
+<Image src={import('./_assets/fnirsi-fnb58-usb-tester-measurement-and-protocol-detection-screens-photo.webp')} width="800px">The FNIRSI FNB58 USB tester showing the main measurement screen (left) and the protocol detection results for a charger (right).</Image>
+
+You can also trigger various PD contracts using the user interface button on the FNB58. Be careful with this, as if you select a voltage that is too high for the downstream load you can damage it!
+
 {/* ============================================================================================ */}
 {/* REFERENCES */}
 {/* ============================================================================================ */}
