@@ -41,7 +41,7 @@ Both kinds must be editable by the user in Inkscape afterwards: the SVG is the s
 ### Schematic workflow (symbol library)
 
 1. **Start from the template** `.claude/skills/diagram/templates/schematic-template.svg`. Copy it to `<page>/_assets/<name>.svg` and set `W`/`H` (width, height AND viewBox — they must match so Inkscape's px grid is 1:1). It already contains the Inkscape grid + snapping block, the three layers (Symbols / Wires / Annotations), and the shared CSS classes.
-2. **Look up symbols** in `libraries/symbols.json` — it maps each symbol id to its `w`/`h` and a best-guess list of pin end coordinates (relative to the symbol origin). Ids are things like `resistor-american`, `cap-unpol`, `diode-led`, `tran-mos-enh-n`, `gnd-signal`, `v-rail`, `opamp-normal`, `load`, `batt-many-cell`. If pins look wrong, read the symbol's paths in `libraries/symbols.svg` — pin ends are the open endpoints of stroked paths.
+2. **Look up symbols** with `python libraries/embed_symbols.py --list` — it prints each symbol id with its `w` x `h` and pin end coordinates (relative to the symbol origin). The library is the single sheet `libraries/symbols.svg`. Ids are things like `resistor-american`, `cap-unpol`, `diode-led`, `tran-mos-enh-n`, `gnd-signal`, `v-rail`, `opamp-normal`, `load`, `batt-many-cell`. The listed pins are the red `circle.pin` dots in the sheet: the free outer end of each lead, where a wire connects. They were reviewed across the whole sheet on 2026-11-25, so trust them, but if one looks wrong check the symbol's paths in `symbols.svg` and fix the dot. A few symbols have off-grid pins (e.g. `diode-diac` at y=7.5, `ssr` at y=27.5, `v-rail` at x=25); wire to the real coordinate. Lengths differ by part: resistors and inductors are 100 px long, capacitors and Schottky/TVS diodes are 60 px.
 3. **Place each part** in the Symbols layer with `<use id="R1" xlink:href="#resistor-american" href="#resistor-american" transform="translate(x,y) rotate(a)"/>`. Include BOTH `xlink:href` and `href` (Inkscape vs browsers). `x`,`y` **must be multiples of 10** — symbol geometry is pre-aligned so pins then land on the grid. Rotate about the origin: `rotate(-90)` turns a vertical part horizontal with its first pin at `(x, y-10)`, e.g. `translate(110,210) rotate(-90)` puts a vertical 100 px resistor's pins at (110,200) and (210,200).
 4. **Wire** with `<path class="wire" d="M x1,y1 L x2,y2 …"/>` in the Wires layer, endpoints exactly on pin ends; mark T-junctions with the library's `junction` symbol (`<use id="J1" xlink:href="#junction" href="#junction" transform="translate(x,y)"/>` — its dot is centred on the origin, so the translate IS the junction point and it snaps like any other symbol). Never use a bare `<circle>`: its bbox corners are off-grid so the user can't snap it. Wires may overlap a symbol's pin stub — same colour, invisible. Always `<path>`, never `<polyline>`/`<line>`: Inkscape's Node tool can only edit paths, so polylines look frozen to the user.
 5. **Annotate** in the Annotations layer with `<text>` using the template classes (`.ref`, `.label`, `.label-c`, `.note`, `.pin`, `.title`). Every `<text>` gets `xml:space="preserve"`, otherwise a trailing space collapses and typing a space in Inkscape appears to do nothing. Subscripts: `V<tspan baseline-shift="sub" font-size="15">GS</tspan>` (Inkscape's own sub/superscript format; works in browsers too).
@@ -52,11 +52,25 @@ Both kinds must be editable by the user in Inkscape afterwards: the SVG is the s
    - `inline-size` is the wrap width Inkscape reflows to; the `<tspan x y>` children are the pre-wrapped fallback lines browsers draw (line pitch ≈ 1.2 × font-size). Put a trailing space at the end of each wrapped line's tspan or Inkscape will glue the words together.
    - For a *hard* line break (e.g. a bold designator line followed by a normal description) put a literal newline between the tspans (`white-space:pre` makes it significant in Inkscape) and style the tspan itself, e.g. `<tspan … class="label" font-weight="normal">`.
    - Inkscape rewrites the fallback tspans itself when the user edits the text in the GUI.
-6. **Embed the symbols**: run `python libraries/embed_symbols.py <file.svg>`. It copies every referenced `<symbol>` from `libraries/symbols.svg` into a generated `<defs id="symbols">` block so the file is self-contained. Re-run it whenever symbols are added/removed or the library changes.
+6. **Embed the symbols**: run `python libraries/embed_symbols.py <file.svg>`. It copies every referenced symbol from `libraries/symbols.svg` into a generated `<defs id="symbols">` block so the file is self-contained. Re-run it whenever symbols are added/removed or a symbol changes in the library.
 7. **Verify grid alignment** with Inkscape's CLI (installed at `C:/Program Files/Inkscape/bin/inkscape.com`): `inkscape.com --query-all <file.svg> | grep -E '^(R1|Q1|…),'` prints `id,x,y,w,h` visual bounding boxes — every `<use>` must report x,y,w,h that are multiples of 10. (Each library symbol carries an invisible padded `snapbox` rect so Inkscape's visual bbox is grid-aligned; that is what makes GUI snapping work.)
 8. **Render check**: open the file in Chrome (chrome-devtools MCP, `file:///…`) and screenshot at ~viewBox size to catch label collisions. The dev server is not needed for this.
 
-Library maintenance (rare): `libraries/symbols.svg` + `symbols.json` are GENERATED from the Affinity export `libraries/electronic-components.svg` by `uv run --with svgelements python libraries/build_symbols.py`. Don't hand-edit them; fix the generator (e.g. `ORIGIN_NUDGE` for a symbol whose pins land on the half grid) and regenerate, then re-run `embed_symbols.py` on affected diagrams.
+#### Layout: keep schematics compact
+
+The user's own edits consistently tighten Claude's first drafts, so draw them tight to begin with. Worked example of the target density (after the user's edits): `src/content/pages/electronics/components/transistors/bipolar-junction-transistors-bjts/_assets/bjt-parasitic-capacitances-miller-effect.svg` — a BJT, resistor, three capacitors and a ground in a 350 × 470 canvas.
+
+- **Butt components pin-to-pin.** Each symbol already has 20–40 px pin stubs, so do not add spacer wire between two parts that connect directly: put a resistor's top pin right on the rail bar, stack two capacitors so one's bottom pin is the other's top pin (the junction sits on that shared point), and land a capacitor's pin directly on the wire it joins. Only add wire where a connection genuinely has to travel.
+- **Short I/O stubs.** Input/output wires that just end in a label are ~80–90 px long, not 150+.
+- **Ground and rails sit close.** A ground symbol goes ~30–40 px below the last node, and may overlap the end of the pin stub above it. A rail is a 40 px bar directly on the top component's pin.
+- **Rail labels are centred above the rail bar** (e.g. V<sub>CC</sub> above the bar), not off to the side.
+- **Component labels hug their symbol**: ~5–10 px from the body, vertically centred on it. A transistor's designator goes in the gap just right of the symbol, level with the base.
+- **A label takes the colour of what it labels when that thing is de-emphasised.** Text is orange by default, but if a component is drawn in grey (parasitics, optional or "not really there" parts: `style="color:#999999"` on the `<use>`), give its label `style="fill:#999999"` too (on the `<text>` and any `<tspan>`).
+- **Dashed lines only for the runs between parts.** For parasitic/implied connections, let the symbol's own solid pin stubs do as much as possible and use the dashed class only for the remaining connecting runs.
+- **Crop the canvas tight**: ~20–30 px of margin around the outermost ink/text, with `width`/`height`/`viewBox` matching.
+- The 5 px half-grid is acceptable for a final nudge (e.g. pulling a ground symbol up by 5 px); everything else stays on the 10 px grid.
+
+Library maintenance: the symbol library is ONE hand-maintained, Inkscape-editable sheet, `libraries/symbols.svg`. There is no build step and nothing is generated from it except the `<defs>` block `embed_symbols.py` writes into each diagram. The sheet is laid out for people to review: orange category headings (RESISTORS, CAPACITORS, TRANSISTORS, …) group symbols by type, and each symbol has its name in small orange text above it. Each symbol is a `<g id="<symbol-id>" transform="translate(x,y)">` on the 10 px grid whose contents are relative to the symbol's top-left: a `rect.bounds` (dashed grey frame at 0,0 giving the size), `circle.pin` red dots marking pin ends, and the artwork (blue `#3465a4`/`currentColor` is recoloured per diagram). To change a symbol, edit its group (text or Inkscape), keep pin ends on the 10 px grid and update the bounds rect and pin dots if the size changed, then re-run `embed_symbols.py` on every diagram that uses it and fix any wires that no longer meet the pins (`grep -l 'href="#<id>"' -r src/content/pages --include=*.svg` finds them). To add a symbol, duplicate a similar group in the matching category, give it a new id and name label, and match the existing stroke styles (`class="sw"` 2 px, `sw-thick` 2.6 px). The old Affinity source (`libraries/electronic-components.*`) is retired and no longer used.
 
 Inkscape gotchas worth knowing when the user reports problems: snapping is per-document (stored in `sodipodi:namedview`) and the template enables bbox-corner + grid snapping; the user may still need to toggle the magnet button once. "Save" (Inkscape SVG) keeps layers/grid; "Save as Plain SVG" strips them — never suggest plain. Inkscape re-serialises the whole file one-attribute-per-line on save; that's expected. WebP can't be opened by Inkscape.
 
@@ -70,7 +84,7 @@ Write a clean, hand-authored SVG. Use this as a baseline structure:
   <style>
     text { font-family: Arial, Helvetica, sans-serif; }
     .block-label { font-size: 42px; font-weight: bold; fill: white; text-anchor: middle; }
-    .signal-label { font-size: 24px; font-weight: bold; fill: #1a7fc7; text-anchor: middle; }
+    .signal-label { font-size: 24px; font-weight: bold; fill: #ea7500; text-anchor: middle; }
     .interface-label { font-size: 20px; fill: #000; text-anchor: middle; }
   </style>
   <defs>
@@ -87,11 +101,10 @@ Write a clean, hand-authored SVG. Use this as a baseline structure:
 
 - **viewBox**: set a meaningful coordinate system — e.g. `0 0 1800 440` for a wide block diagram. Render width in the mdx controls display size; viewBox controls internal proportions.
 - **Fonts**: Arial / Helvetica sans-serif. Use font-size in px relative to the viewBox.
-- **Palette** (for block/schematic diagrams):
-  - Orange block fill `#f4a742` with dark stroke `#333` — for primary blocks (MAC, PHY, IC blocks).
-  - Light blue `#93c5fd` with dark stroke `#1e3a5f` — for secondary blocks (magnetics, auxiliary).
-  - Accent blue `#1a7fc7` — for data-flow labels and annotations.
-  - Black `#000` — for structural lines, arrows, wires.
+- **Site palette — blue for shapes, orange for text** (the user's established style across existing diagrams; keep new diagrams consistent):
+  - Blue `#3465a4` — wires, symbols, shape outlines, arrows and junctions (the template's `color` and `.wire` already use it).
+  - Orange `#ea7500` — ALL text: designators, labels, notes, titles (the template's text classes already use it).
+  - For filled blocks in block diagrams, use light tints of the same two hues (e.g. a pale blue fill with a `#3465a4` stroke) rather than introducing new colours.
 - **Arrow heads**: define once in `<defs>` with a `<marker>`, then reference via `marker-end="url(#arrow)"`.
 - **Rounded block corners**: `rx="12"` on rectangles.
 - **Stroke widths**: `2` for shapes/primary lines, `2.5` for arrows, `1.5` for subtle connectors.

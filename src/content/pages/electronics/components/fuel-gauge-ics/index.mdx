@@ -167,11 +167,23 @@ It supports the following Lithium chemistries:[^adi-max17055-ds]
 
 ### Texas Instruments BQ4050
 
-The TI BQ4050 is a 1-4 cell CEDV battery fuel gauge IC.
+The TI BQ4050 is a 1-4 cell CEDV battery fuel gauge and protection IC. It features:
+
+- Up to four external temperature sensors and one internal temperature sensor. The external ones can be used to monitor either cell temperature or FET temperature.
+- Cell over/under voltage protection
+- Cell overcurrent in charge and discharge protection
+- Over temperature in charge and discharge protection
+- FUSE pin for permanently disabling the pack in case of catastrophic failure (these can be connected to the heater element pin of a self control protector/secondary protection fuse to permanently disable the pack)
+- Diagnostic abilities to determine causes of faults. For example, in the case of a permanent battery failure many register settings are written to flash.
+- [SMBus](/electronics/communication-protocols/smbus-communication-protocol/) interface for communication with a host microcontroller.
 
 <Image src={import('./_assets/ti-bq4050-simplified-schematic.webp')} width="700px">The simplified schematic for the TI BQ4050 in a 3-cell pack. As well as gauging, it offers protection features and drives the charge (CHG), discharge (DSG) and pre-charge (PCHG) FETs and a fuse. It talks to the host over SMBus.[^ti-bq4050-ds]</Image>
 
 In 2017 Texas Instruments released the BQ40Z50-R2 which is recommended for new designs. It is feature compatible but not pin compatible. The BQ40Z50-R2 features "Turbo Mode 2.0".[^ti-bq40z50-r2-product-page]
+
+<Aside type="note">
+Fuel guages/protection ICs can be complex! The BQ4050 has a 54 page datasheet and a 209 page technical reference manual![^ti-bq4050-ds][^ti-bq4050-trm]
+</Aside>
 
 {/* ============================================================================================ */}
 {/* REFERENCES */}

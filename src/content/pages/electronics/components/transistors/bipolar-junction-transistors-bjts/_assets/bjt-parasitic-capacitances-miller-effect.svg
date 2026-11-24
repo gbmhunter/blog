@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="350"
+   height="470"
+   viewBox="100 0 350 470"
+   preserveAspectRatio="xMidYMid"
+   color="#3465a4"
+   version="1.1"
+   id="svg30"
+   sodipodi:docname="bjt-parasitic-capacitances-miller-effect.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs id="symbols"><!-- GENERATED from libraries/symbols.svg by embed_symbols.py; do not hand-edit -->
+  <style>
+    .sw { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .sw-thick { stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    text { font-family: Arial, Helvetica, sans-serif; }
+  </style>
+  <symbol id="cap-unpol" overflow="visible">
+    <rect class="snapbox" x="-10" y="-10" width="60" height="80" fill="none" stroke="none"/>
+    <path d="M 20,0 L 20,20" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 0,20 L 40,20" fill="none" stroke="currentColor" class="sw-thick"/>
+    <path d="M 0,40 L 40,40" fill="none" stroke="currentColor" class="sw-thick"/>
+    <path d="M 20,40 L 20,60" fill="none" stroke="currentColor" class="sw"/>
+  </symbol>
+  <symbol id="gnd-signal" overflow="visible">
+    <rect class="snapbox" x="-10" y="-10" width="60" height="60" fill="none" stroke="none"/>
+    <path d="M 20,0 L 20,15 L 35,15 L 20,36.33 L 5,15 L 20,15" fill="none" stroke="currentColor" class="sw"/>
+  </symbol>
+  <symbol id="junction" overflow="visible">
+    <rect class="snapbox" x="-10" y="-10" width="20" height="20" fill="none" stroke="none"/>
+    <circle cx="0" cy="0" r="4.5" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="resistor-american" overflow="visible">
+    <rect class="snapbox" x="-10" y="-10" width="40" height="120" fill="none" stroke="none"/>
+    <path d="M 10,0 L 10,20 L 0,25 L 20,35 L 0,45 L 20,55 L 0,65 L 20,75 L 10,80 L 10,100" fill="none" stroke="currentColor" class="sw"/>
+  </symbol>
+  <symbol id="tran-bjt-npn" overflow="visible">
+    <rect class="snapbox" x="-10" y="-10" width="80" height="120" fill="none" stroke="none"/>
+    <path d="M 60,0 L 60,25 L 35,40" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 10,50 L 30,50" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 60,100 L 60,75 L 35,60" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 30,35 L 35,35 L 35,65 L 30,65 Z" fill="currentColor" stroke="none"/>
+    <path d="M 52.12,70.43 L 41,69.5 L 46.2,61 L 52.12,70.43 Z" fill="currentColor" stroke="none"/>
+  </symbol>
+</defs>
+  <!-- Grid: 10 px. Symbols come from libraries/symbols.svg via <use>; run
+       `python libraries/embed_symbols.py <this file>` after adding/removing symbols. -->
+  <sodipodi:namedview
+     id="namedview"
+     showgrid="true"
+     inkscape:document-units="px"
+     inkscape:snap-global="true"
+     inkscape:snap-grids="true"
+     inkscape:snap-bbox="true"
+     inkscape:bbox-nodes="true"
+     inkscape:snap-bbox-edge-midpoints="false"
+     inkscape:snap-bbox-midpoints="false"
+     inkscape:snap-nodes="true"
+     inkscape:snap-others="false"
+     inkscape:snap-smooth-nodes="false"
+     inkscape:snap-midpoints="false"
+     inkscape:object-paths="false"
+     inkscape:object-nodes="false"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="1.5281363"
+     inkscape:cx="230.67314"
+     inkscape:cy="198.60794"
+     inkscape:window-width="3440"
+     inkscape:window-height="1369"
+     inkscape:window-x="1912"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer-annotations">
+    <inkscape:grid
+       type="xygrid"
+       id="grid"
+       spacingx="10"
+       spacingy="10"
+       empspacing="5"
+       originx="0"
+       originy="0"
+       visible="true"
+       enabled="true"
+       snapvisiblegridlinesonly="false"
+       units="px" />
+  </sodipodi:namedview>
+  <style
+     id="style13">
+    text { font-family: Arial, Helvetica, sans-serif; }
+    .wire { fill: none; stroke: #3465a4; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .parasitic { fill: none; stroke: #999; stroke-width: 2; stroke-dasharray: 6 5; stroke-linejoin: round; }
+    .junction { fill: #3465a4; }
+    .ref { font-size: 20px; fill: #ea7500; }
+    .label { font-size: 20px; fill: #ea7500; }
+    .label-c { font-size: 20px; fill: #ea7500; text-anchor: middle; }
+    .title { font-size: 22px; font-weight: bold; fill: #ea7500; text-anchor: middle; }
+    .note { font-size: 18px; fill: #ea7500; font-style: italic; }
+    .pin { font-size: 20px; font-weight: bold; fill: #ea7500; }
+    .box { fill: none; stroke: #888; stroke-width: 2; stroke-dasharray: 10 6; }
+  </style>
+  <defs
+     id="defs14">
+    <marker
+       id="arrow"
+       viewBox="0 0 12 12"
+       refX="11"
+       refY="6"
+       markerWidth="7"
+       markerHeight="7"
+       orient="auto">
+      <path
+         d="M 0,0 12,6 0,12 Z"
+         fill="#3465a4"
+         id="path14" />
+    </marker>
+  </defs>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Symbols"
+     id="layer-symbols">
+    <use
+       id="Q1"
+       xlink:href="#tran-bjt-npn"
+       href="#tran-bjt-npn"
+       transform="translate(230,239.995)" />
+    <use
+       id="R1"
+       xlink:href="#resistor-american"
+       href="#resistor-american"
+       transform="translate(280,50)" />
+    <use
+       id="GND1"
+       xlink:href="#gnd-signal"
+       href="#gnd-signal"
+       transform="translate(270,405)" />
+    <!-- Parasitic capacitances, drawn in grey -->
+    <use
+       id="CBC"
+       xlink:href="#cap-unpol"
+       href="#cap-unpol"
+       transform="translate(190,210)"
+       style="color:#999999" />
+    <path d="M 210,190 L 210,210" class="wire" style="stroke:#999999"/>
+    <path d="M 210,270 L 210,290" class="wire" style="stroke:#999999"/>
+    <use
+       id="CBE"
+       xlink:href="#cap-unpol"
+       href="#cap-unpol"
+       transform="translate(190,310)"
+       style="color:#999999" />
+    <path d="M 210,290 L 210,310" class="wire" style="stroke:#999999"/>
+    <path d="M 210,370 L 210,390" class="wire" style="stroke:#999999"/>
+    <use
+       id="CCE"
+       xlink:href="#cap-unpol"
+       href="#cap-unpol"
+       transform="translate(350,269.995)"
+       style="color:#999999" />
+    <path d="M 370,249.995 L 370,269.995" class="wire" style="stroke:#999999"/>
+    <path d="M 370,329.995 L 370,349.995" class="wire" style="stroke:#999999"/>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Wires"
+     id="layer-wires">
+    <!-- Parasitic (dashed) connections -->
+    <path
+       d="m 210,190 h 160 v 80"
+       class="parasitic"
+       id="path15" />
+    <path
+       d="m 210,380 v 20 h 160 v -80"
+       class="parasitic"
+       id="path17" />
+    <use
+       id="J1"
+       xlink:href="#junction"
+       href="#junction"
+       transform="translate(290,190)"
+       style="color:#999999" />
+    <use
+       id="J2"
+       xlink:href="#junction"
+       href="#junction"
+       transform="translate(210,289.995)"
+       style="color:#999999" />
+    <use
+       id="J3"
+       xlink:href="#junction"
+       href="#junction"
+       transform="translate(290,400)"
+       style="color:#999999" />
+    <!-- Real circuit -->
+    <path
+       d="m 270,50 h 40"
+       class="wire"
+       id="path18" />
+    <path
+       d="M 290,50 V 70"
+       class="wire"
+       id="path19" />
+    <path
+       d="M 290,150 V 264.995"
+       class="wire"
+       id="path20" />
+    <path
+       d="m 289.75593,149.75593 h 80"
+       class="wire"
+       id="path21" />
+    <path
+       d="m 150.56173,289.995 h 89.87654"
+       class="wire"
+       id="path22" />
+    <path
+       d="M 290,339.995 V 410"
+       class="wire"
+       id="path23" />
+    <use
+       id="J4"
+       xlink:href="#junction"
+       href="#junction"
+       transform="translate(289.75593,149.75593)" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Annotations"
+     id="layer-annotations">
+    <text
+       x="270"
+       y="40"
+       class="label"
+       xml:space="preserve"
+       id="text23">V<tspan
+   baseline-shift="sub"
+   font-size="15px"
+   id="tspan23">CC</tspan></text>
+    <text
+       x="315"
+       y="107"
+       class="ref"
+       xml:space="preserve"
+       id="text24">R1</text>
+    <text
+       x="296.99219"
+       y="294.56531"
+       class="ref"
+       xml:space="preserve"
+       id="text25">Q1</text>
+    <text
+       x="140"
+       y="290"
+       class="label"
+       text-anchor="end"
+       xml:space="preserve"
+       id="text26">v<tspan
+   baseline-shift="sub"
+   font-size="15px"
+   id="tspan25">in</tspan></text>
+    <text
+       x="379.75592"
+       y="153.51868"
+       class="label"
+       xml:space="preserve"
+       id="text27">v<tspan
+   baseline-shift="sub"
+   font-size="15px"
+   id="tspan26">out</tspan></text>
+    <text
+       x="180.59326"
+       y="245.81689"
+       class="ref"
+       text-anchor="end"
+       xml:space="preserve"
+       id="text28"
+       style="fill:#999999">C<tspan
+   baseline-shift="sub"
+   font-size="15px"
+   id="tspan27"
+   style="fill:#999999">BC</tspan></text>
+    <text
+       x="180.80566"
+       y="346"
+       class="ref"
+       text-anchor="end"
+       xml:space="preserve"
+       id="text29"
+       style="fill:#999999">C<tspan
+   baseline-shift="sub"
+   font-size="15px"
+   id="tspan28"
+   style="fill:#999999">BE</tspan></text>
+    <text
+       x="400"
+       y="306.995"
+       class="ref"
+       xml:space="preserve"
+       id="text30"
+       style="fill:#999999">C<tspan
+   baseline-shift="sub"
+   font-size="15px"
+   id="tspan29"
+   style="fill:#999999">CE</tspan></text>
+  </g>
+</svg>

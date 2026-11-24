@@ -1,8 +1,8 @@
 ---
 authors: [gbmhunter]
 date: 2023-07-31
-description: Lithium-ion (or li-ion) is a popular chemistry for a rechargeable battery that uses the intercalation of lithium ions between anode and cathode to generate electricity.
-lastUpdated: 2026-06-29
+description: Lithium-ion (or Li-ion) is a popular chemistry for a rechargeable battery that uses the intercalation of lithium ions between anode and cathode to generate electricity.
+lastUpdated: 2026-11-18
 tags: ["lithium", "self-discharge", "ions", "batteries", "state-of-charge", "charging"]
 title: Lithium-ion Batteries
 type: page
@@ -10,7 +10,7 @@ type: page
 
 <WarningIsNotes />
 
-A lithium-ion (or li-ion) battery is a rechargeable battery that uses the intercalation of lithium ions between anode and cathode to generate electricity, and the reverse of this process to recharge.[^wikipedia-lithium-ion-battery] They are nominally around 3.6-3.7 V per cell, with full charge being reached at about 4.2 V and a flat battery dropping to 3.0 V.
+A lithium-ion (or Li-ion) battery is a rechargeable battery that uses the intercalation of lithium ions between anode and cathode to generate electricity, and the reverse of this process to recharge.[^wikipedia-lithium-ion-battery] Traditional lithium-ion cells (e.g. LiCoO₂ and NMC chemistries) are nominally around 3.6–3.7 V per cell, with full charge being reached at about 4.2 V and a flat battery dropping to 3.0 V. Lithium-iron phosphate (LiFePO₄) cells have lower voltages, at about 3.2 V nominal and 3.6 V full.
 
 Lithium-ion batteries can be considered a family of battery technologies including:
 
@@ -30,7 +30,7 @@ The below table shows some of the basic properties of lithium-ion batteries:
     <td>Specific energy</td>
     <td>
 
-100-265 Wh/kg (0.360-0.954 MJ/kg)[^wikipedia-lithium-ion-battery]
+100–265 Wh/kg (0.360–0.954 MJ/kg)[^wikipedia-lithium-ion-battery]
 
     </td>
     </tr>
@@ -38,7 +38,7 @@ The below table shows some of the basic properties of lithium-ion batteries:
     <td>Energy density</td>
     <td>
     
-250-693 Wh/L (0.90-2.49 MJ/L)[^wikipedia-lithium-ion-battery]
+250–693 Wh/L (0.90–2.49 MJ/L)[^wikipedia-lithium-ion-battery]
 
     </td>
     </tr>
@@ -46,7 +46,7 @@ The below table shows some of the basic properties of lithium-ion batteries:
     <td>Specific power</td>
     <td>
 
-250-340 W/kg[^wikipedia-lithium-ion-battery]
+250–340 W/kg[^wikipedia-lithium-ion-battery]
 
   </td>
   </tr>
@@ -55,11 +55,11 @@ The below table shows some of the basic properties of lithium-ion batteries:
 
 ## Self Discharge
 
-Lithium-ion batteries experience about 1-5% of self-discharge per month. This means that they lose 1-5% of their remaining energy each month, even when there is no external power draw. Note that it is a percentage of their **remaining** energy, not a percentage of their maximum energy. Assuming no other circuitry is drawing current (even battery protection ICs!), this means the battery state-of-charge decays exponentially over time.
+Lithium-ion batteries experience about 1–5% of self-discharge per month. This means that they lose 1–5% of their remaining energy each month, even when there is no external power draw. Note that it is a percentage of their **remaining** energy, not a percentage of their maximum energy. Assuming no other circuitry is drawing current (even [battery protection ICs](/electronics/components/power-management-ics/pcms/)!), this means the battery state-of-charge decays exponentially over time.
 
-<Image src={import('./_assets/lithium-ion-self-discharge-vs-time.svg')} width="640px">State of charge over time for a lithium-ion battery starting at 100 %, plotted for 1 %, 3 % and 5 % monthly self-discharge rates. Because each month's loss is a percentage of the *remaining* charge, the decay is exponential ($SoC(t) = 100 \cdot (1 - r)^t$).</Image>
+<Image src={import('./_assets/lithium-ion-self-discharge-vs-time.svg')} width="640px">State of charge over time for a lithium-ion battery starting at 100%, plotted for 1%, 3% and 5% monthly self-discharge rates. Because each month's loss is a percentage of the *remaining* charge, the decay is exponential ($SoC(t) = 100 \cdot (1 - r)^t$).</Image>
 
-For a quality battery, the percentage is often quoted around 1-2% per month. You also have to take into account any battery protection circuitry which adds additional discharge current (this is usually a fixed current draw rather than an exponentially decaying drop).[^bonnen-batteries-lithium-self-discharge]
+For a quality battery, the percentage is often quoted around 1–2% per month. You also have to take into account any battery protection circuitry which adds additional discharge current (this is usually a fixed current draw rather than an exponentially decaying drop).[^bonnen-batteries-lithium-self-discharge]
 
 Lithium-ion batteries have a better self-discharge rate than other common rechargeable chemistries. For example, conventional NiMH (nickel metal-hydride) batteries have a self-discharge rate of about 30% per month![^wikipedia-self-discharge]
 
@@ -69,35 +69,53 @@ The parent [Batteries page](/electronics/components/batteries/) has a battery li
 
 The common way to charge a lithium-ion battery is to follow these steps:
 
-1. The pre-charge stage, which is only applicable if the battery is really flat (less than 2.8V). The battery is charged with a constant-current, usually 10% of current used in the next stage (sometimes called the fast charge).
-1. Charge the battery with a constant current (CC), at a rate of around 0.5-1C.[^battery-university-bu-409-charging-li-ion]
-1. Once the battery reaches a certain voltage (typically 3.9-4.2V), we switch from CC charging to CV charging. We maintain this voltage while the current begins to decrease.
-1. Stop charging once the current drops to approximately 0.1C. 
+1. The pre-charge stage, which is only applicable if the battery is really flat (less than about 2.8 V). The battery is charged with a constant current, usually 10% of the current used in the next stage (sometimes called the fast charge).
+1. Charge the battery with a constant current (CC), at a rate of around 0.5–1C.[^battery-university-bu-409-charging-li-ion]
+1. Once the battery reaches the charge voltage (typically 4.2 V, although this varies from about 4.1 V to 4.35 V depending on the chemistry, and is sometimes lowered deliberately to extend cycle life), we switch from CC charging to CV charging. We maintain this voltage while the current begins to decrease.
+1. Stop charging once the current drops to approximately 0.1C.
 
 <Aside type="caution">
-It is not healthy to store a lithium-ion battery for a long time at 100% charge. Storing them for a long time at 40-50% capacity appears to provide the best lifetime.[^battery-university-bu-702-how-to-store-batteries]
+It is not healthy to store a lithium-ion battery for a long time at 100% charge. Storing them for a long time at 40–50% state of charge appears to provide the best lifetime.[^battery-university-bu-702-how-to-store-batteries]
 </Aside>
 
-1C is the current required to drain the battery in 1 hour, e.g. for a 500mAh battery, 1C is 500mA. Most battery charger ICs will automatically perform the above steps for you.
+1C is the current required to drain the battery in 1 hour, e.g. for a 500 mAh battery, 1C is 500 mA. Most battery charger ICs will automatically perform the above steps for you.
 
-Pre-charge can also be confused with the pre-charge step that occurs in the manufacturing process after the cells have been filled with electrolytes.
+Pre-charge should not be confused with the pre-charge step that occurs in the manufacturing process after the cells have been filled with electrolyte.
+
+## Temperature
+
+If you are designing a product with a lithium-ion battery, there is a high chance that the battery has the tightest operating temperature range of any component in your design. Typically, lithium-ion batteries are rated for operation between -20°C and 60°C (note caveat below), with long-term storage temperatures between 10°C and 45°C. Exceeding these temperatures can result in rapid capacity loss and/or swelling/fire hazards.
+
+Further restricting the temperature range are the two different temperatures for charging and discharging. Discharging is usually supported over the full operating range of -20°C to 60°C, but charging is usually only supported between approximately 0°C and 45°C. Another complication is that the maximum charging rate has to be reduced at the bottom end of the charging temperature range. A common JEITA profile is 0.2C between 0°C and 10°C and the full charge rate (e.g. 0.5C) between 10°C and 45°C.
+
+<Aside type="tip">
+Some battery charger/management ICs will have a thermistor input to automatically control the charge and discharge current limits based on the battery temperature. An [NTC thermistor](/electronics/components/sensors/temperature-sensors/#ntc-thermistors) that is 10kΩ at 25°C with a [B-value](/electronics/components/sensors/temperature-sensors/#beta-equation) of around 3435 is a common choice.
+</Aside>
+
+Pay attention to thermals when designing a product with a battery. Seemingly innocuous things like outdoor use in the sun can cause internal temperatures in enclosures to rise above 60°C when in direct sunlight.
+
+Batteries can typically withstand brief excursions outside of the normal operating range without catestrophic failure. Standard UN 38.3 actually tests for this in their "T.2 Thermal Test", in where the battery must be heated to 75°C for 6 hours and then cooled to -40°C for 6 hours, with the cycle repeating 10 times. The battery must not leak, vent or explode, or lose more than 10% of its open circuit voltage.[^unece-manual-of-tests-and-criteria-section-38-3]
 
 ## Protection Circuit Modules (PCMs)
 
-[Protection circuit modules](/electronics/components/power-management-ics/pcms/) (PCMs -- not to be confused with Pulse Code Modulation) are circuits designed to protect Lithium batteries (and other chemistries) from overcharge, over-discharge and over current conditions. They normally feature an analogue switch (i.e. two back-to-back [MOSFETs](/electronics/components/transistors/mosfets/)) to disconnect the load from the battery cell during a fault condition. They reconnect the load after the fault condition is removed and/or after a certain duration.
+[Protection circuit modules](/electronics/components/power-management-ics/pcms/) (PCMs — not to be confused with Pulse Code Modulation) are circuits designed to protect lithium batteries (and other chemistries) from overcharge, over-discharge and overcurrent conditions. They normally feature an analogue switch (i.e. two back-to-back [MOSFETs](/electronics/components/transistors/mosfets/)) to disconnect the load from the battery cell during a fault condition. They reconnect the load after the fault condition is removed and/or after a certain duration.
 
 As shown in the image below, they are commonly integrated into the battery itself, so that the cell is protected from the moment it leaves the factory floor.
 
 <Image src={import('./_assets/li-ion-battery-highlighting-exposed-pcm.webp')} width="700px">A photo of a small 500 mAh 3.7 V lithium-ion battery with the kapton tape removed and the PCM exposed (right battery). The PCM consists of three components, one PCM IC and two MOSFETs (connected back-to-back to be able to disconnect the cell in both directions).</Image>
 
+## Charger ICs
+
+Most battery charger ICs will automatically perform the charging steps described in the [Charging](#charging) section for you.
+
 ### TI's BQ Range
 
-Texas Instruments sells a large number of battery charger ICs under the prefix `BQ`. Some are I2C controllable, others are standalone. Some have hot/cold temperature monitoring and others (typically with a `J` after the numerical code in the part name) have JEITA temperature monitoring.
+Texas Instruments sells a large number of battery charger ICs under the prefix `BQ`. Some are [I2C](/electronics/communication-protocols/i2c-communication-protocol/) controllable, others are standalone. Some have hot/cold temperature monitoring and others (typically with a `J` after the numerical code in the part name) have JEITA temperature monitoring.
 
-Four phases:
+Their charging algorithm has four phases:
 
-1. Battery short
-1. Pre-conditioning
+1. Battery short (charging a deeply discharged or shorted battery at a very low current)
+1. Pre-conditioning (equivalent to the pre-charge stage above)
 1. Constant current (CC)
 1. Constant voltage (CV)
 
@@ -107,22 +125,22 @@ The `RT9485` has an on-board MCU.
 
 ## Cell Sizing Codes
 
-Li-ion prismatic (a.k.a. pouch) cells are often sold with a code that indicates their size. For example, a cell with the code `8050150` has the following dimensions:
+Li-ion pouch cells (often sold as "LiPo" cells) are often sold with a code that indicates their size. Pouch cells have a soft, laminated foil case, unlike prismatic cells which have a rigid metal or plastic case. For example, a cell with the code `8050150` has the following dimensions:
 
 ```text
  8050150
-└┘└─┘└─┘
- │  │  └── length:    150 mm
- │  └───── width:      50 mm
- └──────── thickness:    8 mm  (specified in millimeters, not tenths of a millimeter!)
+ └┘└┘└─┘
+ │ │  └── length:     150 mm
+ │ └───── width:       50 mm
+ └─────── thickness:  8.0 mm  (specified in tenths of a millimetre!)
 ```
 
 You can roughly estimate the capacity of a pouch cell from these numbers by first finding the volume, and then multiplying by a typical energy density of $260\unit{Wh/L}$ (or $0.26\unit{Wh/cm^3}$):
 
 $$
 \begin{align*}
-V &= 8\unit{mm} \cdot 50\unit{mm} \cdot 150\unit{mm} \\
-  &= 60,000\unit{mm^3} \\
+V &= 8.0\unit{mm} \cdot 50\unit{mm} \cdot 150\unit{mm} \\
+  &= 60{,}000\unit{mm^3} \\
   &= 60\unit{cm^3}
 \end{align*}
 $$
@@ -136,14 +154,20 @@ E &= 60\unit{cm^3} \cdot 0.26\unit{Wh/cm^3} \\
 \end{align*}
 $$
 
-We can also calculate the approximate capacity in mAh by using the rule-of-thumb of $70-80\unit{mAh/cm^3}$:
+We can also calculate the approximate capacity in mAh by using the rule-of-thumb of $70\text{–}80\unit{mAh/cm^3}$:
 
 $$
 \begin{align*}
 C &= 60\unit{cm^3} \cdot 70\unit{mAh/cm^3} \\
-  &= 4,200\unit{mAh}
+  &= 4{,}200\unit{mAh}
 \end{align*}
 $$
+
+## Standards
+
+### UN 38.3
+
+UN 38.3 "Lithium metal and lithium ion batteries" (commonly referred to as "Testing for Lithium Batteries") is a standard for the safe transport of lithium batteries. It subjects the batteries to tests including pressure changes (e.g. simulating air transport), temperature variation, vibration, shock, external short circuit, impact/crush, overcharge and forced discharge (connecting the battery in series with a power supply and resistor).[^unece-manual-of-tests-and-criteria-section-38-3]
 
 ## Manufacturers
 
@@ -161,10 +185,11 @@ Enepower is their brand of custom and bespoke battery related products.[^master-
 {/* REFERENCES */}
 {/* ============================================================================================ */}
 
-[^wikipedia-lithium-ion-battery]: Wikipedia (2023, Jul 27). _Lithium-ion battery_. Retrieved 2023-07-31, from https://en.wikipedia.org/wiki/Lithium-ion_battery.
-[^battery-university-bu-409-charging-li-ion]: Battery University (2021, Oct 25). _BU-409: Charging Lithium-ion_. Retrieved 2023-08-13, from https://batteryuniversity.com/article/bu-409-charging-lithium-ion.
-[^battery-university-bu-702-how-to-store-batteries]: Battery University (2021, Oct 21). _BU-702: How to Store Batteries_. Retrieved 2023-08-13, from https://batteryuniversity.com/article/bu-702-how-to-store-batteries.
-[^bonnen-batteries-lithium-self-discharge]: Bonnen Batteries. _Lithium Battery Self-Discharge Explained: What Engineers and Buyers Must Know_. Retrieved 2026-05-26, from https://www.bonnenbatteries.com/lithium-battery-self-discharge-explained-what-engineers-and-buyers-must-know/.
+[^wikipedia-lithium-ion-battery]: Wikipedia (2023, Jul 27). _Lithium-ion battery_ [wiki]. Retrieved 2023-07-31, from https://en.wikipedia.org/wiki/Lithium-ion_battery.
+[^battery-university-bu-409-charging-li-ion]: Battery University (2021, Oct 25). _BU-409: Charging Lithium-ion_ [article]. Retrieved 2023-08-13, from https://batteryuniversity.com/article/bu-409-charging-lithium-ion.
+[^battery-university-bu-702-how-to-store-batteries]: Battery University (2021, Oct 21). _BU-702: How to Store Batteries_ [article]. Retrieved 2023-08-13, from https://batteryuniversity.com/article/bu-702-how-to-store-batteries.
+[^bonnen-batteries-lithium-self-discharge]: Bonnen Batteries. _Lithium Battery Self-Discharge Explained: What Engineers and Buyers Must Know_ [article]. Retrieved 2026-05-26, from https://www.bonnenbatteries.com/lithium-battery-self-discharge-explained-what-engineers-and-buyers-must-know/.
 [^wikipedia-self-discharge]: Wikipedia. _Self-discharge_ [wiki]. Retrieved 2026-05-27, from https://en.wikipedia.org/wiki/Self-discharge.
 [^master-instruments-enepower]: Master Instruments Pty Ltd. _Enepower Custom & Bespoke Power Solutions_ [product page]. Retrieved 2026-10-01, from https://www.master-instruments.com.au/category/Enepower/2423.
 [^master-instruments-mi-brand-refresh]: Master Instruments Pty Ltd (2026, Sep 14). _MI Brand Refresh_ [news article]. Retrieved 2026-10-01, from https://www.master-instruments.com.au/news-article/368/mi-brand-refresh.html.
+[^unece-manual-of-tests-and-criteria-section-38-3]: UNECE (2009). _Recommendations on the Transport of Dangerous Goods, Manual of Tests and Criteria, Fifth revised edition, Section 38.3: Lithium metal and lithium ion batteries_ [standard]. United Nations. Retrieved 2026-11-18, from https://unece.org/fileadmin/DAM/trans/danger/publi/manual/Manual%20Rev5%20Section%2038-3.pdf.

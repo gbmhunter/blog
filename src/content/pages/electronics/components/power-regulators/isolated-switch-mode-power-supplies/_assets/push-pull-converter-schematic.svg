@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="860"
+   height="460"
+   viewBox="0 70 860 460"
+   preserveAspectRatio="xMidYMid meet"
+   color="#3465a4"
+   version="1.1"
+   id="svg53"
+   sodipodi:docname="push-pull-converter-schematic.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs id="symbols"><!-- GENERATED from libraries/symbols.svg by embed_symbols.py; do not hand-edit -->
+  <style>
+    .sw { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .sw-thick { stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    text { font-family: Arial, Helvetica, sans-serif; }
+  </style>
+  <symbol id="cap-unpol" overflow="visible">
+    <rect class="snapbox" x="-10" y="-10" width="60" height="80" fill="none" stroke="none"/>
+    <path d="M 20,0 L 20,20" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 0,20 L 40,20" fill="none" stroke="currentColor" class="sw-thick"/>
+    <path d="M 0,40 L 40,40" fill="none" stroke="currentColor" class="sw-thick"/>
+    <path d="M 20,40 L 20,60" fill="none" stroke="currentColor" class="sw"/>
+  </symbol>
+  <symbol id="diode-schottky" overflow="visible">
+    <rect class="snapbox" x="-10" y="-10" width="60" height="80" fill="none" stroke="none"/>
+    <path d="M 20,0 L 20,60" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 5,40 L 35,40 L 20,40 L 5,15 L 35,15 L 20,40" fill="currentColor" stroke="currentColor" class="sw"/>
+    <path d="M 5,40 L 5,35 L 10,35" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 35,40 L 35,45 L 30,45" fill="none" stroke="currentColor" class="sw"/>
+  </symbol>
+  <symbol id="gnd-signal" overflow="visible">
+    <rect class="snapbox" x="-10" y="-10" width="60" height="60" fill="none" stroke="none"/>
+    <path d="M 20,0 L 20,15 L 35,15 L 20,36.33 L 5,15 L 20,15" fill="none" stroke="currentColor" class="sw"/>
+  </symbol>
+  <symbol id="inductor-generic" overflow="visible">
+    <rect class="snapbox" x="-10" y="-10" width="40" height="120" fill="none" stroke="none"/>
+    <path d="M 20,0 L 20,20" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 20,80 L 20,100" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 20,35 C 11.72,35 5,31.64 5,27.5 C 5,23.36 11.72,20 20,20" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 20,50 C 11.72,50 5,46.64 5,42.5 C 5,38.36 11.72,35 20,35" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 20,65 C 11.72,65 5,61.64 5,57.5 C 5,53.36 11.72,50 20,50" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 20,80 C 11.72,80 5,76.64 5,72.5 C 5,68.36 11.72,65 20,65" fill="none" stroke="currentColor" class="sw"/>
+  </symbol>
+  <symbol id="junction" overflow="visible">
+    <rect class="snapbox" x="-10" y="-10" width="20" height="20" fill="none" stroke="none"/>
+    <circle cx="0" cy="0" r="4.5" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="tran-mos-enh-n" overflow="visible">
+    <rect class="snapbox" x="-10" y="-10" width="110" height="120" fill="none" stroke="none"/>
+    <path d="M 10,75 L 30,75" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 40,50 L 50,55 L 50,45 L 40,50 Z" fill="currentColor" stroke="none"/>
+    <path d="M 75,75 L 75,25" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 67.5,45 L 82.5,45 L 75,45 L 67.5,57.5 L 82.5,57.5 L 75,45" fill="currentColor" stroke="currentColor" class="sw"/>
+    <path d="M 30,75 L 30,25" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 40,17.5 L 40,32.5" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 40,67.5 L 40,82.5" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 40,42.5 L 40,57.5" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 40,25 L 60,25 L 60,0" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 40,75 L 60,75 L 60,100" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 40,50 L 60,50 L 60,75" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 60,25 L 75,25" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 60,75 L 75,75" fill="none" stroke="currentColor" class="sw"/>
+  </symbol>
+</defs>
+  <!-- Grid: 10 px. Symbols come from libraries/symbols.svg via <use>; run
+       `python libraries/embed_symbols.py <this file>` after adding/removing symbols. -->
+  <sodipodi:namedview
+     id="namedview"
+     showgrid="true"
+     inkscape:document-units="px"
+     inkscape:snap-global="true"
+     inkscape:snap-grids="true"
+     inkscape:snap-bbox="true"
+     inkscape:bbox-nodes="true"
+     inkscape:snap-bbox-edge-midpoints="false"
+     inkscape:snap-bbox-midpoints="false"
+     inkscape:snap-nodes="true"
+     inkscape:snap-others="false"
+     inkscape:snap-smooth-nodes="false"
+     inkscape:snap-midpoints="false"
+     inkscape:object-paths="false"
+     inkscape:object-nodes="false"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="1.7938992"
+     inkscape:cx="556.05132"
+     inkscape:cy="257.81828"
+     inkscape:window-width="3440"
+     inkscape:window-height="1369"
+     inkscape:window-x="1912"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer-annotations">
+    <inkscape:grid
+       type="xygrid"
+       id="grid"
+       spacingx="10"
+       spacingy="10"
+       empspacing="5"
+       originx="0"
+       originy="0"
+       visible="true"
+       enabled="true"
+       snapvisiblegridlinesonly="false"
+       units="px" />
+  </sodipodi:namedview>
+  <style
+     id="style29">
+    text { font-family: Arial, Helvetica, sans-serif; }
+    .wire { fill: none; stroke: #3465a4; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .junction { fill: #3465a4; }
+    .ref { font-size: 20px; fill: #ea7500; }
+    .label { font-size: 20px; fill: #ea7500; }
+    .label-c { font-size: 20px; fill: #ea7500; text-anchor: middle; }
+    .title { font-size: 22px; font-weight: bold; fill: #ea7500; text-anchor: middle; }
+    .note { font-size: 18px; fill: #ea7500; font-style: italic; }
+    .pin { font-size: 20px; font-weight: bold; fill: #ea7500; }
+    .box { fill: none; stroke: #888; stroke-width: 2; stroke-dasharray: 10 6; }
+    .barrier { fill: none; stroke: #999; stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+    .waveform { fill: none; stroke: #ea7500; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs
+     id="defs30">
+    <marker
+       id="arrow"
+       viewBox="0 0 12 12"
+       refX="11"
+       refY="6"
+       markerWidth="7"
+       markerHeight="7"
+       orient="auto">
+      <path
+         d="M 0 0 L 12 6 L 0 12 z"
+         fill="#3465a4"
+         id="path30" />
+    </marker>
+  </defs>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Symbols"
+     id="layer-symbols">
+    <!-- T1: centre-tapped transformer built from four inductors and two core lines. -->
+    <use
+       id="T1-P1"
+       xlink:href="#inductor-generic"
+       href="#inductor-generic"
+       transform="translate(420,140) scale(-1,1)" />
+    <use
+       id="T1-P2"
+       xlink:href="#inductor-generic"
+       href="#inductor-generic"
+       transform="translate(420,240) scale(-1,1)" />
+    <use
+       id="T1-S1"
+       xlink:href="#inductor-generic"
+       href="#inductor-generic"
+       transform="translate(440,140)" />
+    <use
+       id="T1-S2"
+       xlink:href="#inductor-generic"
+       href="#inductor-generic"
+       transform="translate(440,240)" />
+    <path
+       id="T1-core"
+       d="M 425,160 L 425,320 M 435,160 L 435,320"
+       class="wire" />
+    <use
+       id="Q1"
+       xlink:href="#tran-mos-enh-n"
+       href="#tran-mos-enh-n"
+       transform="translate(150,280)" />
+    <use
+       id="Q2"
+       xlink:href="#tran-mos-enh-n"
+       href="#tran-mos-enh-n"
+       transform="translate(340,380)" />
+    <use
+       id="GND1"
+       xlink:href="#gnd-signal"
+       href="#gnd-signal"
+       transform="translate(190,380)" />
+    <use
+       id="GND2"
+       xlink:href="#gnd-signal"
+       href="#gnd-signal"
+       transform="translate(380,480)" />
+    <use
+       id="D1"
+       xlink:href="#diode-schottky"
+       href="#diode-schottky"
+       transform="translate(540,160) rotate(-90)" />
+    <path d="M 520,140 L 540,140" class="wire"/>
+    <path d="M 600,140 L 620,140" class="wire"/>
+    <use
+       id="D2"
+       xlink:href="#diode-schottky"
+       href="#diode-schottky"
+       transform="translate(540,360) rotate(-90)" />
+    <path d="M 520,340 L 540,340" class="wire"/>
+    <path d="M 600,340 L 620,340" class="wire"/>
+    <use
+       id="C1"
+       xlink:href="#cap-unpol"
+       href="#cap-unpol"
+       transform="translate(700,170)" />
+    <path d="M 720,150 L 720,170" class="wire"/>
+    <path d="M 720,230 L 720,250" class="wire"/>
+    <use
+       id="GND4"
+       xlink:href="#gnd-signal"
+       href="#gnd-signal"
+       transform="translate(700,252.5)" />
+    <use
+       id="GND3"
+       xlink:href="#gnd-signal"
+       href="#gnd-signal"
+       transform="translate(480,270)" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Wires"
+     id="layer-wires">
+    <!-- Primary side -->
+    <path
+       d="M 400,140 L 400,100 L 210,100 L 210,280"
+       class="wire"
+       id="path31" />
+    <path
+       d="M 400,340 L 400,380"
+       class="wire"
+       id="path32" />
+    <path
+       d="M 400,240 L 320,240"
+       class="wire"
+       id="path33" />
+    <path
+       d="M 160,355 L 120,355"
+       class="wire"
+       id="path34" />
+    <path
+       d="M 350,455 L 290,455"
+       class="wire"
+       id="path35" />
+    <use
+       id="J1"
+       xlink:href="#junction"
+       href="#junction"
+       transform="translate(400,240)" />
+    <!-- Secondary side -->
+    <path
+       d="M 460,140 L 520,140"
+       class="wire"
+       id="path36" />
+    <path
+       d="M 460,340 L 520,340"
+       class="wire"
+       id="path37" />
+    <path
+       d="M 620,140 L 760,140"
+       class="wire"
+       id="path38" />
+    <path
+       d="M 660,140 L 660,340 L 620,340"
+       class="wire"
+       id="path39" />
+    <path
+       d="M 460,240 L 500,240 L 500,270"
+       class="wire"
+       id="path40" />
+    <path
+       d="M 720,140 L 720,180"
+       class="wire"
+       id="path41" />
+    <use
+       id="J2"
+       xlink:href="#junction"
+       href="#junction"
+       transform="translate(460,240)" />
+    <use
+       id="J3"
+       xlink:href="#junction"
+       href="#junction"
+       transform="translate(660,140)" />
+    <use
+       id="J4"
+       xlink:href="#junction"
+       href="#junction"
+       transform="translate(720,140)" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Annotations"
+     id="layer-annotations">
+    <!-- Gate drive waveforms. A and B are complementary, with a short dead time between them so Q1 and Q2 are never on together. -->
+    <path
+       id="drive-a-waveform"
+       d="M 35,335 L 40,335 L 40,315 L 55,315 L 55,335 L 80,335 L 80,315 L 95,315 L 95,335 L 115,335"
+       class="waveform" />
+    <path
+       id="drive-b-waveform"
+       d="M 205,435 L 230,435 L 230,415 L 245,415 L 245,435 L 270,435 L 270,415 L 285,415 L 285,435"
+       class="waveform" />
+    <path
+       id="isolation-barrier"
+       d="M 430,80 L 430,105 M 430,135 L 430,520"
+       class="barrier" />
+    <text
+       x="-515.61328"
+       y="449.78906"
+       class="note"
+       xml:space="preserve"
+       id="text41"
+       transform="rotate(-90)"
+       style="fill:#808080">Isolation barrier</text>
+    <text
+       x="430"
+       y="125"
+       class="ref"
+       text-anchor="middle"
+       xml:space="preserve"
+       id="text42">T1</text>
+    <text
+       x="134.22949"
+       y="328.4209"
+       class="ref"
+       xml:space="preserve"
+       id="text43">Q1</text>
+    <text
+       x="329.04395"
+       y="426.0166"
+       class="ref"
+       xml:space="preserve"
+       id="text44">Q2</text>
+    <text
+       x="570"
+       y="112"
+       class="ref"
+       text-anchor="middle"
+       xml:space="preserve"
+       id="text45">D1</text>
+    <text
+       x="570"
+       y="388"
+       class="ref"
+       text-anchor="middle"
+       xml:space="preserve"
+       id="text46">D2</text>
+    <text
+       x="748.95801"
+       y="206.0166"
+       class="ref"
+       xml:space="preserve"
+       id="text47">C1</text>
+    <text
+       x="312"
+       y="247"
+       class="label"
+       text-anchor="end"
+       xml:space="preserve"
+       id="text48">V<tspan
+   baseline-shift="sub"
+   font-size="15"
+   id="tspan47">IN</tspan></text>
+    <text
+       x="768"
+       y="147"
+       class="label"
+       xml:space="preserve"
+       id="text49">V<tspan
+   baseline-shift="sub"
+   font-size="15"
+   id="tspan48">OUT</tspan></text>
+    <text
+       x="112"
+       y="362"
+       class="label"
+       text-anchor="end"
+       xml:space="preserve"
+       id="text50">Drive A</text>
+    <text
+       x="282"
+       y="462"
+       class="label"
+       text-anchor="end"
+       xml:space="preserve"
+       id="text51">Drive B</text>
+    <text
+       x="279.23633"
+       y="506.21191"
+       class="note"
+       text-anchor="middle"
+       xml:space="preserve"
+       id="text52">Primary side</text>
+    <text
+       x="563.52881"
+       y="506.21191"
+       class="note"
+       text-anchor="middle"
+       xml:space="preserve"
+       id="text53">Isolated secondary side</text>
+  </g>
+</svg>

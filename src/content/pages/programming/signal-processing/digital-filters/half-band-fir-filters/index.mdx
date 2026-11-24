@@ -1,0 +1,45 @@
+---
+authors: [gbmhunter]
+date: 2026-11-16
+description: Info on half-band FIR filters and how they are used as efficient decimate-by-2 filters.
+lastUpdated: 2026-11-16
+tags: [half-band filters, FIR, decimation, multirate, filters, digital signal processing, DSP]
+title: Half-Band FIR Filters
+type: page
+---
+
+A _half-band filter_ is a type of low-pass [finite impulse response (FIR) filter](/programming/signal-processing/digital-filters/). It has the following properties:
+
+- **The amplitude response is rotationally symmetric about the point $(f_s/4, 0.5)$.** This means the passband and stopband edges are equally spaced either side of $f_s/4$, the gain at $f_s/4$ is exactly $0.5$ ($-6\unit{dB}$), and the passband and stopband ripple are equal.[^tom-verbeure-half-band-filters]
+- **Every second coefficient, counting out from the centre tap, is zero.** This makes it computationally efficient to implement, needing roughly half the multiplications of a general FIR filter of the same length.[^tom-verbeure-half-band-filters]
+- **The coefficients are symmetric and the length is odd** (in the form $4K + 3$ so that the outermost taps are non-zero). This means half-band filters have linear phase, with a constant delay of $(N - 1)/2$ samples, where $N$ is the number of taps.[^tom-verbeure-half-band-filters]
+
+The plot below shows an example 19-tap half-band filter, designed using a Hamming-windowed sinc with a cutoff of $f_s/4$. The top plot shows the coefficients. Counting out from the centre tap $h[0] = 0.5$, every second coefficient is exactly zero. The bottom plot shows the amplitude response. The dashed line is the response rotated 180° about the point $(f_s/4, 0.5)$ (the red dot), and it lies exactly on top of the original response, showing the half-band symmetry.
+
+<Image src={import('./_assets/half-band-filter-taps-and-amplitude-response.png')} width="700px">The coefficients (top) and amplitude response (bottom) of an example 19-tap half-band filter.</Image>
+
+## Decimation By 2
+
+Although a half-band filter doesn't have to decimate, it is well suited to reducing the sample rate of a signal by a factor of 2. To do this you just calculate an output for every second input sample (there is no point calculating the outputs you would throw away). Combined with the zero coefficients, this means a half-band decimator needs roughly a quarter of the multiplications of a general FIR filter of the same length followed by discarding every second output.
+
+Since the new Nyquist frequency will be $f_s/4$, and the gain there is only $0.5$ ($-6\unit{dB}$), some aliasing occurs when downsampling. Frequencies between $f_s/4$ and the stopband edge alias back into the transition band with little attenuation (which is usually acceptable as the transition band is not normally used). Frequencies in the stopband alias back into the passband, but are **attenuated by at least the stopband attenuation**. The stopband attenuation is chosen so this aliasing is negligible for the application.
+
+<Aside type="note">
+Why not just take pairs of samples and [average them](/programming/signal-processing/digital-filters/windowed-moving-average-filters/) to decimate by 2? This is a valid approach, and for some applications may be better than half-band filter decimation. **But its issue is that it is a very weak anti-aliasing filter.**
+
+The plot below compares the response of a 2-tap average with the 19-tap half-band filter shown above. The 2-tap average only attenuates by $3\unit{dB}$ at $f_s/4$ and $8\unit{dB}$ at $3f_s/8$, whereas the half-band filter attenuates by more than $45\unit{dB}$ across the stopband. You can see how frequencies above $f_s/4$ are going to fold right back into the passband with very little attenuation.
+
+<Image src={import('./_assets/two-tap-average-vs-half-band-filter-response.png')} width="700px">The magnitude response of a 2-tap average compared with a 19-tap half-band filter.</Image>
+
+This does not mean taking the average of two samples is not an appropriate thing to do. This can be the better choice when:
+
+- You already have a strong anti-aliasing filter upstream in the signal path (e.g. an [analogue filter](/electronics/circuit-design/analogue-filters/)), so you don't need to worry about the aliasing effects.
+- You are running on a microcontroller with limited processing power. Running a 19-tap half-band filter may be too expensive.
+- Temporal response matters more than frequency response: a 2-tap average has a delay of only 0.5 input samples, compared with 9 input samples for the 19-tap half-band filter above. It also produces much less ringing (well, no ringing at all, in fact).
+</Aside>
+
+{/* ============================================================================================ */}
+{/* REFERENCES */}
+{/* ============================================================================================ */}
+
+[^tom-verbeure-half-band-filters]: Tom Verbeure (2020, Dec 15). _Half-Band Filters, a Workhorse of Decimation Filters_ [blog post]. Retrieved 2026-11-16, from https://tomverbeure.github.io/2020/12/15/Half-Band-Filters-A-Workhorse-of-Decimation-Filters.html.

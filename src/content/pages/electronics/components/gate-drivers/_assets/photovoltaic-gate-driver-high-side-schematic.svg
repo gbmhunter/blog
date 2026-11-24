@@ -14,364 +14,78 @@
    xmlns:xlink="http://www.w3.org/1999/xlink"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
-  <defs
-     id="symbols">
-    <!-- GENERATED from libraries/symbols.svg by embed_symbols.py; do not hand-edit -->
-    <style
-       id="style1">
-      .sw { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-      .sw-thick { stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-      text { font-family: Arial, Helvetica, sans-serif; }
-    </style>
-    <symbol
-       id="batt-many-cell"
-       overflow="visible">
-      <rect
-         class="snapbox"
-         x="-10"
-         y="-10"
-         width="60"
-         height="130"
-         fill="none"
-         stroke="none"
-         id="rect1" />
-      <path
-         d="M 20,45 V 9.95"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path1" />
-      <path
-         d="M 20,65 V 55.06"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path2" />
-      <path
-         d="M 40,45 H 0"
-         fill="none"
-         stroke="currentColor"
-         class="sw-thick"
-         id="path3" />
-      <path
-         d="M 40,65.01 H 0"
-         fill="none"
-         stroke="currentColor"
-         class="sw-thick"
-         id="path4" />
-      <path
-         d="M 30,55 H 10"
-         fill="none"
-         stroke="currentColor"
-         class="sw-thick"
-         id="path5" />
-      <path
-         d="M 30,75 H 10"
-         fill="none"
-         stroke="currentColor"
-         class="sw-thick"
-         id="path6" />
-      <path
-         d="m 20,75 v 34.95"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path7" />
-      <text
-         x="28.379999"
-         y="37.610001"
-         font-size="14.11px"
-         fill="currentColor"
-         id="text7">+</text>
-      <text
-         x="30.15"
-         y="87.610001"
-         font-size="14.11px"
-         fill="currentColor"
-         id="text8">-</text>
-    </symbol>
-    <symbol
-       id="diode-led"
-       overflow="visible">
-      <rect
-         class="snapbox"
-         x="-10"
-         y="-10"
-         width="70"
-         height="110"
-         fill="none"
-         stroke="none"
-         id="rect8" />
-      <path
-         d="m 20,0.02 v 80"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path8" />
-      <path
-         d="M 5,55.02 H 35 20 l -15,-25 h 30 l -15,25"
-         fill="currentColor"
-         stroke="currentColor"
-         class="sw"
-         id="path9" />
-      <path
-         d="M 42.55,42.51 50,40.02 47.52,47.47 Z"
-         fill="currentColor"
-         stroke="none"
-         id="path10" />
-      <path
-         d="m 40,50.02 c 0,0 3.24,-3.23 6.03,-6.02"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path11" />
-      <path
-         d="M 42.55,32.51 50,30.02 47.52,37.47 Z"
-         fill="currentColor"
-         stroke="none"
-         id="path12" />
-      <path
-         d="m 40,40.02 c 0,0 3.24,-3.23 6.03,-6.02"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path13" />
-    </symbol>
-    <symbol
-       id="gnd-signal"
-       overflow="visible">
-      <rect
-         class="snapbox"
-         x="-10"
-         y="-10"
-         width="60"
-         height="60"
-         fill="none"
-         stroke="none"
-         id="rect13" />
-      <path
-         d="M 20,0 V 15 H 35 L 20,36.33 5,15 h 15"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path14" />
-    </symbol>
-    <symbol
-       id="junction"
-       overflow="visible">
-      <rect
-         class="snapbox"
-         x="-10"
-         y="-10"
-         width="20"
-         height="20"
-         fill="none"
-         stroke="none"
-         id="rect14" />
-      <circle
-         cx="0"
-         cy="0"
-         r="4.5"
-         fill="currentColor"
-         stroke="none"
-         id="circle14" />
-    </symbol>
-    <symbol
-       id="load"
-       overflow="visible">
-      <rect
-         class="snapbox"
-         x="-10"
-         y="-10"
-         width="80"
-         height="100"
-         fill="none"
-         stroke="none"
-         id="rect15" />
-      <path
-         d="M 30,0 V 30"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path15" />
-      <path
-         d="M 5,30 H 55 V 50 H 5 Z"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path16" />
-      <path
-         d="M 30,50 V 80"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path17" />
-      <text
-         x="10.65"
-         y="45.049999"
-         font-size="14.11px"
-         fill="currentColor"
-         id="text17">LOAD</text>
-    </symbol>
-    <symbol
-       id="resistor-american"
-       overflow="visible">
-      <rect
-         class="snapbox"
-         x="-10"
-         y="-10"
-         width="40"
-         height="120"
-         fill="none"
-         stroke="none"
-         id="rect17" />
-      <path
-         d="M 10,0 V 20 L 0,25 20,35 0,45 20,55 0,65 20,75 10,80 v 20"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path18" />
-    </symbol>
-    <symbol
-       id="terminal-center"
-       overflow="visible">
-      <rect
-         class="snapbox"
-         x="-10"
-         y="-10"
-         width="40"
-         height="40"
-         fill="none"
-         stroke="none"
-         id="rect18" />
-      <path
-         d="M 15,9.99 A 5,4.99 0 0 1 10,14.98 5,4.99 0 0 1 5,9.99 5,4.99 0 0 1 10,5 5,4.99 0 0 1 15,9.99 Z"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path19" />
-    </symbol>
-    <symbol
-       id="tran-mos-enh-n"
-       overflow="visible">
-      <rect
-         class="snapbox"
-         x="-10"
-         y="-10"
-         width="110"
-         height="120"
-         fill="none"
-         stroke="none"
-         id="rect19" />
-      <path
-         d="M 10,75 H 30"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path20" />
-      <path
-         d="m 40,50 10,5 V 45 Z"
-         fill="currentColor"
-         stroke="none"
-         id="path21" />
-      <path
-         d="m 40,50 10,-5 v 10 z m 4.02,0 4.18,2.09 v -4.18 z"
-         fill="currentColor"
-         stroke="none"
-         id="path22" />
-      <path
-         d="M 75,75 V 25"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path23" />
-      <path
-         d="m 67.5,45 h 15 -7.5 l -7.5,12.5 h 15 L 75,45"
-         fill="currentColor"
-         stroke="currentColor"
-         class="sw"
-         id="path24" />
-      <path
-         d="M 30,75 V 25"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path25" />
-      <path
-         d="m 40,17.5 v 15"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path26" />
-      <path
-         d="m 40,67.5 v 15"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path27" />
-      <path
-         d="m 40,42.5 v 15"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path28" />
-      <path
-         d="M 40,25 H 60 V 0"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path29" />
-      <path
-         d="m 40,75 h 20 v 25"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path30" />
-      <path
-         d="M 40,50 H 60 V 75"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path31" />
-      <path
-         d="M 60,25 H 75"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path32" />
-      <path
-         d="M 60,75 H 75"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path33" />
-    </symbol>
-    <symbol
-       id="v-rail"
-       overflow="visible">
-      <rect
-         class="snapbox"
-         x="-10"
-         y="-10"
-         width="60"
-         height="50"
-         fill="none"
-         stroke="none"
-         id="rect33" />
-      <path
-         d="M 10,10 H 40"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path34" />
-      <path
-         d="M 25,10 V 25"
-         fill="none"
-         stroke="currentColor"
-         class="sw"
-         id="path35" />
-    </symbol>
-  </defs>
+  <defs id="symbols"><!-- GENERATED from libraries/symbols.svg by embed_symbols.py; do not hand-edit -->
+  <style>
+    .sw { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .sw-thick { stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    text { font-family: Arial, Helvetica, sans-serif; }
+  </style>
+  <symbol id="batt-many-cell" overflow="visible">
+    <rect class="snapbox" x="-10" y="-10" width="60" height="130" fill="none" stroke="none"/>
+    <path d="M 20,45 L 20,9.95" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 20,65 L 20,55.06" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 40,45 L 0,45" fill="none" stroke="currentColor" class="sw-thick"/>
+    <path d="M 40,65 L 0,65" fill="none" stroke="currentColor" class="sw-thick"/>
+    <path d="M 30,55 L 10,55" fill="none" stroke="currentColor" class="sw-thick"/>
+    <path d="M 30,75 L 10,75" fill="none" stroke="currentColor" class="sw-thick"/>
+    <path d="M 20,75 L 20,110" fill="none" stroke="currentColor" class="sw"/>
+    <text x="28.38" y="37.61" fill="currentColor" font-size="14.11">+</text>
+    <text x="30.15" y="87.61" fill="currentColor" font-size="14.11">-</text>
+  </symbol>
+  <symbol id="diode-led" overflow="visible">
+    <rect class="snapbox" x="-10" y="-10" width="70" height="110" fill="none" stroke="none"/>
+    <path d="M 20,0 L 20,80" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 5,55 L 35,55 L 20,55 L 5,30 L 35,30 L 20,55" fill="currentColor" stroke="currentColor" class="sw"/>
+    <path d="M 42.5,42.5 L 50,40 L 47.5,47.5 L 42.5,42.5 Z" fill="currentColor" stroke="none"/>
+    <path d="M 40,50 C 40,50 43.24,46.79 46,44" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 42.5,32.5 L 50,30 L 47.5,37.5 L 42.5,32.5 Z" fill="currentColor" stroke="none"/>
+    <path d="M 40,40 C 40,40 43.24,36.79 46,34" fill="none" stroke="currentColor" class="sw"/>
+  </symbol>
+  <symbol id="gnd-signal" overflow="visible">
+    <rect class="snapbox" x="-10" y="-10" width="60" height="60" fill="none" stroke="none"/>
+    <path d="M 20,0 L 20,15 L 35,15 L 20,36.33 L 5,15 L 20,15" fill="none" stroke="currentColor" class="sw"/>
+  </symbol>
+  <symbol id="junction" overflow="visible">
+    <rect class="snapbox" x="-10" y="-10" width="20" height="20" fill="none" stroke="none"/>
+    <circle cx="0" cy="0" r="4.5" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="load" overflow="visible">
+    <rect class="snapbox" x="-10" y="-10" width="80" height="100" fill="none" stroke="none"/>
+    <path d="M 30,0 L 30,30" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 5,30 L 55,30 L 55,50 L 5,50 Z" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 30,50 L 30,80" fill="none" stroke="currentColor" class="sw"/>
+    <text x="10.65" y="45.05" fill="currentColor" font-size="14.11">LOAD</text>
+  </symbol>
+  <symbol id="resistor-american" overflow="visible">
+    <rect class="snapbox" x="-10" y="-10" width="40" height="120" fill="none" stroke="none"/>
+    <path d="M 10,0 L 10,20 L 0,25 L 20,35 L 0,45 L 20,55 L 0,65 L 20,75 L 10,80 L 10,100" fill="none" stroke="currentColor" class="sw"/>
+  </symbol>
+  <symbol id="terminal-center" overflow="visible">
+    <rect class="snapbox" x="-10" y="-10" width="40" height="40" fill="none" stroke="none"/>
+    <path d="M 15,10 A 5,5 0 0,1 10,15 A 5,5 0 0,1 5,10 A 5,5 0 0,1 10,5 A 5,5 0 0,1 15,10 Z" fill="none" stroke="currentColor" class="sw"/>
+  </symbol>
+  <symbol id="tran-mos-enh-n" overflow="visible">
+    <rect class="snapbox" x="-10" y="-10" width="110" height="120" fill="none" stroke="none"/>
+    <path d="M 10,75 L 30,75" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 40,50 L 50,55 L 50,45 L 40,50 Z" fill="currentColor" stroke="none"/>
+    <path d="M 75,75 L 75,25" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 67.5,45 L 82.5,45 L 75,45 L 67.5,57.5 L 82.5,57.5 L 75,45" fill="currentColor" stroke="currentColor" class="sw"/>
+    <path d="M 30,75 L 30,25" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 40,17.5 L 40,32.5" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 40,67.5 L 40,82.5" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 40,42.5 L 40,57.5" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 40,25 L 60,25 L 60,0" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 40,75 L 60,75 L 60,100" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 40,50 L 60,50 L 60,75" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 60,25 L 75,25" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 60,75 L 75,75" fill="none" stroke="currentColor" class="sw"/>
+  </symbol>
+  <symbol id="v-rail" overflow="visible">
+    <rect class="snapbox" x="-10" y="-10" width="60" height="50" fill="none" stroke="none"/>
+    <path d="M 10,10 L 40,10" fill="none" stroke="currentColor" class="sw"/>
+    <path d="M 25,10 L 25,25" fill="none" stroke="currentColor" class="sw"/>
+  </symbol>
+</defs>
   <defs
      id="defs70">
     <rect

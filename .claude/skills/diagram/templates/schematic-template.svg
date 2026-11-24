@@ -16,12 +16,12 @@
     text { font-family: Arial, Helvetica, sans-serif; }
     .wire { fill: none; stroke: #3465a4; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .junction { fill: #3465a4; }
-    .ref { font-size: 22px; font-weight: bold; fill: #3465a4; }
-    .label { font-size: 20px; fill: #333; }
-    .label-c { font-size: 20px; fill: #333; text-anchor: middle; }
-    .title { font-size: 22px; font-weight: bold; fill: #333; text-anchor: middle; }
-    .note { font-size: 18px; fill: #666; font-style: italic; }
-    .pin { font-size: 20px; font-weight: bold; fill: #333; }
+    .ref { font-size: 20px; fill: #ea7500; }
+    .label { font-size: 20px; fill: #ea7500; }
+    .label-c { font-size: 20px; fill: #ea7500; text-anchor: middle; }
+    .title { font-size: 22px; font-weight: bold; fill: #ea7500; text-anchor: middle; }
+    .note { font-size: 18px; fill: #ea7500; font-style: italic; }
+    .pin { font-size: 20px; font-weight: bold; fill: #ea7500; }
     .box { fill: none; stroke: #888; stroke-width: 2; stroke-dasharray: 10 6; }
   </style>
   <defs>
