@@ -10,6 +10,12 @@ type: page
 
 Label printers are useful in electronics work for labelling PCBs, cables, production items and more.
 
+## Brother P-touch Editor
+
+Brother's P-touch Editor software has an Electrical/Network mode with templates for common electrical and network labelling jobs, such as self-laminating cable wraps, cable flags, heat shrink tube, faceplates, patch panels, punch-down blocks, breaker boxes and terminal blocks. The screenshot below shows it being used with a Brother PT-P950NW.
+
+<Image src={import('./_assets/brother-p-touch-editor-electrical-network-label-types.webp')} width="700px">Brother P-touch Editor in Electrical/Network mode, showing the available label types for a Brother PT-P950NW printer.</Image>
+
 ## Printing From Python in Windows
 
 The `pywin32` Python library can be used to print to most label printers on Windows. This library makes it easy to interact with the Win32 API, which includes printer operations. You can install it using `pip`:
@@ -178,3 +184,102 @@ def is_printer_connected(printer_name: str) -> bool:
         return False
     return False
 ```
+
+## Label Printers
+
+### Brother P-Touch Series
+
+#### GUI Software
+
+The **Printer Setting Tool** is a GUI application that allows you to change printer settings of a connected printer. It lets you set things like:
+
+- Power settings: Auto-power on, auto-power off (AC/DC), auto-power off (on battery)
+- Command mode: Raster, ESC/P, P-touch template
+- Length, full-cut and half-cut margin adjustments
+- Display settings: Backlight, LCD contrast, beeper
+- Cut options: Full cut, half cut and chain enabled/disabled
+
+<Image src={import('./_assets/brother-printer-setting-tool-pt-p950nw-basic-tab.webp')} width="500px">The Basic tab of Brother's Printer Setting Tool (Device Settings) connected to a PT-P950NW, showing the power, command mode, print information report and print log settings.</Image>
+
+#### Tape Options
+
+Brother doesn't publish a decoding rule for its TZe tape part numbers, but every tape in its tape charts follows the pattern below, using `TZe-S231` as an example:[^brother-canada-tze-laminated-tapes][^brother-canada-special-function-tapes]
+
+```text
+TZe-  S   2   3   1
+      │   │   │   └── Text colour: 1 = black
+      │   │   └────── Tape width: 3 = 12 mm
+      │   └────────── Tape colour: 2 = white
+      └────────────── Optional series code: S = extra-strength adhesive
+```
+
+| Position | Code | Meaning |
+|----------|------|---------|
+| After `TZe-` | (none) | Standard laminated tape. |
+| | `S` | Extra-strength adhesive, e.g. `TZe-S231`. |
+| | `FX` | Flexible ID, for wrapping around cables, e.g. `TZe-FX231`. |
+| | `SL` | Self-laminating, wraps around a cable so the clear tail covers the print, e.g. `TZe-SL251`. |
+| | `N` | Non-laminated, e.g. `TZe-N231`. |
+| | `M` | Matte. For matte clear tape the `M` replaces the tape colour digit, e.g. `TZe-M31` is black on matte clear, 12 mm. |
+| | `PR` | Premium (glitter backgrounds), e.g. `TZe-PR935` is white on glitter silver, 12 mm. |
+| 1st digit | Tape colour | `1` = clear, `2` = white, `3` = black, `4` = red, `5` = blue, `6` = yellow, `7` = green, `9` = silver, `B` = fluorescent orange. |
+| 2nd digit | Tape width | `1` = 6 mm, `2` = 9 mm, `3` = 12 mm, `4` = 18 mm, `5` = 24 mm, `6` = 36 mm. |
+| 3rd digit | Text colour | `1` = black, `2` = red, `3` = blue, `4` = gold, `5` = white. |
+
+So all the standard black-on-white tapes are `TZe-2x1`, from `TZe-211` (6 mm) to `TZe-261` (36 mm). A few special tapes (e.g. `AF` photo-safe, `FA` iron-on fabric, `SE` security, `CL` printhead cleaning) don't follow the pattern. Heat shrink tube is a separate family with the `HSe-` prefix, e.g. `HSe-231E`. Its digits follow the same pattern, but the tube width does not exactly match the width digit (the `HSe-231E` is 11.2 mm wide).
+
+The flexible ID tape is available in 6, 9, 12, 18, 24 and 36mm widths, and in either black-on-white or black-on-yellow. It is recommended to use this for labelling cables. Brother recommends "flag style" labels for cables with a diameter less than 3mm, and wrap-around (or flag style if you want, but wrap-around does not get in the way!) for larger cables.
+
+The non-laminated tape is available in all the standard sizes, except for 6 mm (9, 12, 18, 24, and 36 mm). Instead of 6 mm, there is a special 3.5 mm width option available. It is the only 3.5 mm TZe tape available.
+
+**Wastage**
+
+One limitation of all P-touch printers (or at least all the ones I have used) is that they always waste about 20-27mm of tape at the start of a print job. This is a mechanical limitation -- the cutter sits past the print head. So when a job ends, the tape is fed forward to the cutter and the label is cut. This tape that has already past the print head cannot be printed on in the next job. Options to prevent this are:
+
+- **Print several labels in one job**: The wastage occurs once per job, not per label. This works because the printer knows what to print for the next label as it's feeding out the current one.
+- **Chain printing**: P-touch printers have a chain print setting which means the last label is not cut and fed out until the next label is printed. The disadvantage is that you have to wait until the next label is printed to get the current one (or do a manual feed and cut, which will go back to the wastage problem).
+
+<Image src={import('./_assets/brother-p-touch-label-leading-tape-wastage.webp')} width="1000px">A single label printed on a Brother P-touch printer. Left: The label as it comes out of the printer, with about 22mm of blank tape before the printed area (with a half-cut which is hard to see in the photo). Right: The same label after peeling it off the backing, with the blank leading section circled in red as wastage.</Image>
+
+
+#### Software Control
+
+**Raster Commands**
+
+Brother maintains and publishes the Raster Command Reference for many of the P-Touch printers. Printing with raster commands does not need the driver, and thus works on many different operating systems. You pass the printer the raw bitmap data of the label you want to print, along with special commands to read the printer status and control things like cutting (the ASCII escape char is used in many cases to start a special command). This is the way I would recommend you control the printer from software.[^brother-pt-p900-series-raster-command-reference]
+
+<Image src={import('./_assets/brother-pt-p900-series-raster-command-reference-cover.webp')} width="500px">The cover of Brother's Software Developer's Manual (Raster Command Reference) for the PT-P900, PT-P900W, PT-P950NW and PT-P910BT printers, version 1.02.[^brother-pt-p900-series-raster-command-reference]</Image>
+
+When there is no tape in the P950NW the raster commands returned a width of 0mm (presumably other printers in the series do that too). Error information is automatically sent from the printer during printing.[^brother-pt-p900-series-raster-command-reference]
+
+**ESC/P Commands**
+
+P-Touch printers also support ESC/P commands (the format is originally from Epson's ESC/P dot-matrix printers). Whilst the computer draws the label and sends pixels over in Raster mode, in ESC/P mode the printer lays out the label based on high-level commands such as "draw text xyz here in this font". This might suit your needs better if you are interfacing with the printer from a microcontroller or other low performance device. If you are running a full computer, I would recommend using the Raster commands instead.[^brother-pt-p900-series-esc-p-command-reference]
+
+<Aside type="note">
+Although this is called "ESC/P" and does use ESC characters, the raster mode uses ESC characters too! The main difference is who converts high-level objects into pixels.
+</Aside>
+
+**3rd Party Python Library**
+
+There is a 3rd party Python library called `ptouch` which can talk to printers over USB or network connections.[^ptouch-brother-p-touch-label-printer-library]
+
+#### P950NW
+
+The P950NW is 2.4 GHz WiFi only (not 5 GHz).
+
+The printer can detect the inserted label media and allows the software to automatically select the correct label type.
+
+It can do half-cuts in where it cuts through the backing material but not the label itself. This gives you a way to grab small labels and also makes it easy to peel the backing off (the backing material on the TZe tape is also cut lengthways, so you can always peel it off that way even if you don't choose the half-cut option when printing).
+
+The P950NW also supports a barcode scanner. It has a female USB A port on the back in which the scanner can be plugged into.
+
+{/* ============================================================================================ */}
+{/* REFERENCES */}
+{/* ============================================================================================ */}
+
+[^ptouch-brother-p-touch-label-printer-library]: ptouch. _ptouch - Brother P-touch Label Printer Library_ [documentation]. Read the Docs. Retrieved 2026-11-25, from https://ptouch.readthedocs.io/en/latest/.
+[^brother-pt-p900-series-raster-command-reference]: Brother Industries (2022, Jul 12). _Software Developer's Manual - Raster Command Reference - PT-P900/P900W/P950NW/P910BT - Version 1.02_ [pdf]. Retrieved 2026-11-25, from https://download.brother.com/welcome/docp100407/cv_ptp900_eng_raster_102.pdf.
+[^brother-pt-p900-series-esc-p-command-reference]: Brother Industries (2022, Aug 3). _Software Developer's Manual - ESC/P Command Reference - PT-P900/PT-P900W/P950NW - Version 1.03_ [pdf]. Retrieved 2026-11-26, from https://download.brother.com/welcome/docp100186/cv_ptp900_eng_escp_103.pdf.
+[^brother-canada-tze-laminated-tapes]: Brother Canada (2024). _TZe Laminated Tapes_ [pdf]. Retrieved 2026-11-26, from https://brother.ca/cms/files/MS_4938_L&M_Tape_sheet%20TZe_EN_NCM.pdf.
+[^brother-canada-special-function-tapes]: Brother Canada. _Special Function Tapes_ [pdf]. Retrieved 2026-11-26, from https://www.brother.ca/cms/files/Special_Function_Tapes.pdf.
