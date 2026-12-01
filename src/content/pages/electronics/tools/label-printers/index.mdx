@@ -241,7 +241,6 @@ One limitation of all P-touch printers (or at least all the ones I have used) is
 
 <Image src={import('./_assets/brother-p-touch-label-leading-tape-wastage.webp')} width="1000px">A single label printed on a Brother P-touch printer. Left: The label as it comes out of the printer, with about 22mm of blank tape before the printed area (with a half-cut which is hard to see in the photo). Right: The same label after peeling it off the backing, with the blank leading section circled in red as wastage.</Image>
 
-
 #### Software Control
 
 **Raster Commands**
@@ -249,6 +248,12 @@ One limitation of all P-touch printers (or at least all the ones I have used) is
 Brother maintains and publishes the Raster Command Reference for many of the P-Touch printers. Printing with raster commands does not need the driver, and thus works on many different operating systems. You pass the printer the raw bitmap data of the label you want to print, along with special commands to read the printer status and control things like cutting (the ASCII escape char is used in many cases to start a special command). This is the way I would recommend you control the printer from software.[^brother-pt-p900-series-raster-command-reference]
 
 <Image src={import('./_assets/brother-pt-p900-series-raster-command-reference-cover.webp')} width="500px">The cover of Brother's Software Developer's Manual (Raster Command Reference) for the PT-P900, PT-P900W, PT-P950NW and PT-P910BT printers, version 1.02.[^brother-pt-p900-series-raster-command-reference]</Image>
+
+It appears most printers return the following information about the tape:
+
+- Media type: The type of tape, e.g. `0x01` for standard laminated tape, `0x14` for flexible tape.
+- Tape colour: Background colour of the tape, e.g. `0x08` for black or `0x91` for yellow.
+- Text colour: The colour of the text on the tape.
 
 When there is no tape in the P950NW the raster commands returned a width of 0mm (presumably other printers in the series do that too). Error information is automatically sent from the printer during printing.[^brother-pt-p900-series-raster-command-reference]
 
@@ -262,7 +267,7 @@ Although this is called "ESC/P" and does use ESC characters, the raster mode use
 
 **3rd Party Python Library**
 
-There is a 3rd party Python library called `ptouch` which can talk to printers over USB or network connections.[^ptouch-brother-p-touch-label-printer-library]
+There is a 3rd party Python library called `ptouch` which can talk to printers over USB or network connections.[^ptouch-brother-p-touch-label-printer-library] Behind the scenes, this library use the raster commands mentioned above. So think of it as a nice wrapper around the raw raster commands to make it quicker to develop when using Python. It uses raw TCP to port 9100 for network printers and `pyusb` for USB printers.
 
 #### P950NW
 

@@ -20,6 +20,8 @@ You may be wondering what is meant by _maximum_ current. Is it the maximum curre
 
 In the interests of circuit board longevity, the "maximum current" is usually specified and neither of the above, but rather the is the **current required to raise the temperature of the track a certain amount above ambient**. This keeps the track temperature at a safe level which is not going to damage itself (unlikely) or the circuit material it is printed onto (more likely as the fibreglass material will decompose/start smoking before the copper starts melting).
 
+<Image src={import('./_assets/pcb-track-burnt-open-from-overcurrent.webp')} width="400px">A thin PCB track that has been destroyed by too much current. The soldermask along the track has blackened and lifted, exposing the copper underneath, and the track has burnt open at the point circled in red. This was from a suspected +24V power rail-to-ground short with an upstream 25A fuse.</Image>
+
 ## What Standard Should I Use?
 
 There are two dominant standards in use when it comes to calculating track current.
