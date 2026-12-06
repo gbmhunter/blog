@@ -1,13 +1,19 @@
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import scipy.signal
+from matplotlib.ticker import FixedLocator, FuncFormatter
 from numpy import sqrt, newaxis
 from numpy.fft import irfft, rfftfreq
 from numpy.random import normal
 from numpy import sum as npsum
 
+SCRIPT_DIR = Path(__file__).parent
+
 def main():
+    create_noise_density_vs_cumulative_noise()
     number_samples = 10000 # But we will only plot 1000 in the time domain, you can see the behaviour better
     sample_rate_Hz = 10e3
     nyquist_freq_Hz = sample_rate_Hz/2
@@ -87,6 +93,63 @@ def main():
         ax.legend()
         plt.savefig(f'noise-{element["id"]}-freq-domain.png')
 
+
+def create_noise_density_vs_cumulative_noise():
+    """
+    Plots the same measured noise spectrum two ways: as an amplitude spectral density (top) and as cumulative
+    (integrated) RMS noise from DC up to each frequency (bottom). Data is the noise of a current meter with no
+    load, sampled at 1MS/s with a 2-sample average. The CSV columns are frequency [Hz], noise density [nA/rtHz]
+    and cumulative noise [nA rms], where cumulative = sqrt(sum(density^2) * bin width).
+    """
+    df = pd.read_csv(SCRIPT_DIR / 'current-meter-noise-spectrum.csv')
+    freq_Hz = df['frequency_hz'].to_numpy()
+    density_nA_rtHz = df['noise_density_na_per_rthz'].to_numpy()
+    cumulative_nA_rms = df['cumulative_noise_na_rms'].to_numpy()
+
+    def cumulative_at(f_Hz):
+        return cumulative_nA_rms[min(np.searchsorted(freq_Hz, f_Hz), len(freq_Hz) - 1)]
+
+    def format_hz(value, _):
+        if value >= 1e6:
+            return f'{value / 1e6:g}MHz'
+        if value >= 1e3:
+            return f'{value / 1e3:g}kHz'
+        return f'{value:g}Hz'
+
+    hum_nA = cumulative_at(100)
+    mid_nA = cumulative_at(3e5)
+    total_nA = cumulative_nA_rms[-1]
+
+    fig, axes = plt.subplots(nrows=2, ncols=1, figsize=(12, 8.5), sharex=True)
+
+    ax = axes[0]
+    ax.loglog(freq_Hz, density_nA_rtHz, lw=0.6)
+    ax.set_title('Noise density: many spikes, hard to tell which ones matter', loc='left')
+    ax.set_ylabel('Noise density [$nA/\\sqrt{Hz}$]')
+
+    ax = axes[1]
+    ax.semilogx(freq_Hz, cumulative_nA_rms, lw=2)
+    ax.set_title('Cumulative noise (RMS from DC up to each frequency): each step is a noise source, its height is how much it adds', loc='left')
+    ax.set_ylabel('Cumulative noise [$nA_{RMS}$]')
+    ax.set_xlabel('Frequency [Hz]')
+    ax.set_ylim(0, total_nA * 1.12)
+
+    note = dict(arrowprops=dict(arrowstyle='->', color='#444'), fontsize=10.5, color='#222')
+    ax.annotate(f'50Hz mains hum\n{hum_nA:.0f}nA RMS', xy=(52, hum_nA), xytext=(12, hum_nA + total_nA * 0.22), **note)
+    ax.annotate(f'Everything from 100Hz to 300kHz\nadds little: {hum_nA:.0f} → {mid_nA:.0f}nA RMS',
+                xy=(3e3, cumulative_at(3e3)), xytext=(4e2, cumulative_at(3e3) + total_nA * 0.32), **note)
+    ax.annotate(f'One tone at 412kHz (isolated supply)\ntakes the total to {total_nA:.0f}nA RMS',
+                xy=(4.1e5, (mid_nA + total_nA) / 2), xytext=(6e3, total_nA * 0.80), **note)
+
+    for ax in axes:
+        ax.grid(alpha=0.4, which='both')
+        ax.xaxis.set_major_locator(FixedLocator([10, 100, 1e3, 1e4, 1e5, 1e6]))
+        ax.xaxis.set_major_formatter(FuncFormatter(format_hz))
+        ax.set_xlim(7, 1e6)
+
+    fig.suptitle('Current meter noise with no load, 1MS/s (2-sample average): same data, two views', fontsize=14)
+    fig.tight_layout()
+    plt.savefig(SCRIPT_DIR / 'noise-density-vs-cumulative-noise.png', dpi=110)
 
 def white_noise(rho, sr, n, mu=0):
     """

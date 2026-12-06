@@ -3,8 +3,8 @@ authors: [gbmhunter]
 date: 2013-10-16
 description: Electrical noise is the usually unintentional introduction of voltage/current disturbance in an electrical signal. This page covers noise spectral densities, the colours of noise, thermal noise, shot noise, and more.
 image: ./_assets/cover-image.webp
-lastUpdated: 2026-06-15
-tags: [noise, dB, AC coupling, thermal noise, Johnson noise, Nyquist noise, shot noise, Poisson noise, Stochastic resonance, white noise, pink noise, red noise, blue noise, violet noise, Pythagorean addition]
+lastUpdated: 2026-12-06
+tags: [noise, dB, AC coupling, thermal noise, Johnson noise, Nyquist noise, shot noise, Poisson noise, Stochastic resonance, white noise, pink noise, red noise, blue noise, violet noise, Pythagorean addition, cumulative noise, integrated noise]
 title: Electrical Noise
 type: page
 ---
@@ -313,6 +313,28 @@ Noise sources like thermal noise and shot noise are independent.
 Use the oscilloscope trigger for viewing the noise caused by specific aggressor events. Use the oscilloscope's infinite persistence measurement to measure total noise. It is good practice to measure over a time span of many minutes with the device operating in as many of its different states as possible.
 
 With the oscilloscope in averaging mode and it set up to trigger off a specific event, you can view the amount of noise due to that event. Any noise asynchronous to the event will be removed through repeated averaging.
+
+### Cumulative (Integrated) Noise Plots
+
+A noise amplitude spectral density plot (e.g. in $\mathrm{V/\sqrt{Hz}}$ or $\mathrm{A/\sqrt{Hz}}$) is the standard way of showing noise in the frequency domain, but it is often hard to tell from one which noise sources actually matter. Measured spectra usually have lots of spikes, and on a log-log plot a narrow spike and broad noise floor are difficult to compare by eye. A much clearer way to find the dominant noise sources is to plot the _cumulative noise_ (also called _integrated noise_), which is the total RMS noise from DC up to each frequency.
+
+Because independent noise sources add as powers (see [Addition of Noise Sources](#addition-of-noise-sources)), the cumulative noise is found by integrating the square of the noise density and taking the square root:
+
+$$
+\begin{align*}
+i_{n,rms}(f) = \sqrt{\int_0^f i_n^2(f') \, df'}
+\end{align*}
+$$
+
+<p className="centered">where:<br/>
+$i_{n,rms}(f)$ is the total RMS noise current from DC up to frequency $f$, in $\mathrm{A_{RMS}}$<br/>
+$i_n(f')$ is the noise current spectral density, in $\mathrm{A/\sqrt{Hz}}$<br/></p>
+
+For a measured (FFT) spectrum, the integral becomes a running sum over the frequency bins, $i_{n,rms}[k] = \sqrt{\sum_{j=0}^{k} i_n^2[j] \, \Delta f}$, where $\Delta f$ is the bin width. The same applies for voltage noise.
+
+The plot below shows the same measured noise spectrum of a current meter with no load (sampled at $1\unit{MS/s}$ with a 2-sample average) both ways. Plotted with a linear y-axis, each noise source shows up as a step in the cumulative noise, and the height of the step is how much that source contributes. In the noise density plot, the 50Hz mains hum and the tone at 412kHz look like just two of many spikes. The cumulative plot makes it obvious that the mains hum contributes $34\unit{nA_{RMS}}$, everything from 100Hz to 300kHz only adds a little more (taking the total to $56\unit{nA_{RMS}}$), and the single tone at 412kHz from an isolated power supply takes the total to $379\unit{nA_{RMS}}$. Removing the mains hum would barely change the total noise, but removing the 412kHz tone would reduce it by about 6 times.
+
+<Image src={import('./_assets/noise-density-vs-cumulative-noise.png')} width="900px">The same measured current meter noise spectrum plotted as a noise density (top) and as cumulative RMS noise from DC up to each frequency (bottom). The cumulative plot makes it easy to see which noise sources dominate the total noise.</Image>
 
 ## RMS, dB, dBm, SD, Huh?
 
