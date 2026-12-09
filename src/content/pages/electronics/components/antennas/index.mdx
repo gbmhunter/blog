@@ -3,7 +3,7 @@ authors: [gbmhunter]
 date: 2013-10-30
 description: Antennas are an electronic device which converts between electrical energy and electromagnetic waves. They are commonly used for transmitting and receiving radio frequency (RF) signals and can be used for communication and measurement applications.
 image: ./_assets/cover-image.webp
-lastUpdated: 2026-07-13
+lastUpdated: 2026-12-09
 tags: [antennas, design, terminology, dipoles, RF, PCBs, dome, puck, external, Taoglas, Laird Connectivity, whip, rubber ducky, monopole, counterpoise, stamped metal, chip, PIFA, LTCC]
 title: Antennas
 type: page
@@ -113,6 +113,18 @@ The "ground plane" doesn't actually need to be the earth ground, it can be any c
 </Aside>
 
 Monopoles are naturally unbalanced and can be fed directly from a coaxial feed line. This is normally a benefit over dipoles, which require a balun to feed them from an unbalanced coaxial feed line. They are usually smaller than a dipole of the same frequency, since they only require one conductive element.
+
+### Inverted-F Antennas (IFAs and PIFAs)
+
+Inverted-F antennas (IFAs) and planar inverted-F antennas (PIFAs) are popular antenna geometries which are used in things like mobile phones (apparently the most popular design used in mobile phones!).[^wikipedia-inverted-f-antenna]
+
+The "F" comes from the shape of the antenna when viewed side-on: the radiating element runs parallel to the ground plane, and is connected to it by both the feed and a shorting stub near the feed point. Without the shorting stub, it would just be an inverted-L antenna.
+
+PIFAs are called planar because they take an IFA and widen the radiating element (a thin wire or trace) into a flat plate. This plate still sits above a ground plane. So the antenna as a whole is not planar at all, and is very much a 3D object (compared to, say, [PCB trace antennas](#pcb-trace-antennas), which are truly planar in the sense that the entire antenna is in one copper layer of the PCB). A printed IFA, where the radiating trace and ground plane are on the same copper layer, is a good example of a truly planar antenna.
+
+The below image shows a Laird 2.4 GHz FlexPIFA antenna (part number 001-0022). The middle photo clearly shows the stackup. There is a bottom layer which is the ground plane. Then there is a dielectric spacer, which I think is made from a foam material. The top orange layer (the one with the Laird logo) is the radiator (a copper plate). It looks like both the radiator and ground plane are made from the same piece of polyimide flex PCB, which is folded over next to the feed cable.
+
+<Image src={import('./_assets/pifa-laird-flexpifa-2-4ghz-photos.webp')} width="1200px">Photos of a Laird 2.4 GHz FlexPIFA antenna (part number 001-0022, as of Dec 2026 now owned by eZurio). Left: the front of the antenna. Middle: a side view showing the sandwich (stackup) of layers that make up the antenna. Right: the back of the antenna, which has a 3M adhesive for sticking it to something.</Image>
 
 ## Impedance Matching
 
@@ -233,3 +245,4 @@ where:
 [^wurth-74889302450-smt-antenna]: Wurth Elektronik. _74889302450 Internal SMT Antenna_ [product page]. RS Components. Retrieved 2026-05-11, from https://nz.rs-online.com/web/p/smt-antennas/2389593.
 [^nordic-semi-nrf52-dk-hardware-files]: Nordic Semiconductor. _nRF52 DK Hardware Files_. Retrieved 2026-05-11, from https://www.nordicsemi.com/Products/Development-hardware/nRF52-DK/Download.
 [^antenova-m2m-literature]: Antenova. _Resources - Literature_ [website]. Retrieved 2026-07-13, from http://www.antenova-m2m.com/resources/literature.
+[^wikipedia-inverted-f-antenna]: Wikipedia (2026, Oct 10). _Inverted-F antenna_ [wiki]. Retrieved 2026-12-09, from https://en.wikipedia.org/wiki/Inverted-F_antenna.
