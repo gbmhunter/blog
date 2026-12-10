@@ -11,6 +11,12 @@ type: page
 
 Encoders are devices that measure the position of something. The word 'encoder' typically refers to a rotational encoder, although linear encoders do exist. Rotational encoders usually connect to a shaft (or have provision for one).
 
+## Optical Encoders
+
+Optical encoders shine light onto (or through) a disc or ring patterned with fine lines, and a read head detects the light being modulated as the lines move past. The photo below shows the encoder ring built into the rotor of a BLDC motor, rather than a separate encoder attached to the shaft.
+
+<Image src={import('./_assets/optical-encoder-ring-on-bldc-motor.webp')} width="900px">Left: the optical encoder ring on the rotor of an Overview Miranda outrunner BLDC motor, sitting just outside the stator windings. Right: a close-up of the ring, showing the fine, evenly spaced lines that the optical read head detects as the rotor turns. It is a 16-bit encoder, so I'm assuming this means there are 65,536 lines in total around the perimeter. Note the single larger black rectangle, this is for absolute positioning.</Image>
+
 ## Incremental Encoders
 
 Incremental encoders are encoders that output 'step-change' data, rather than an absolute position of an object (however, incremental encoders can have an absolute output, that typically outputs one pulse per revolution, is called channel N, and can be used to determine absolute position).
